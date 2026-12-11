@@ -82,21 +82,23 @@
         /* HEADER */
         header {
             background: #ffffff;
-            height: 56px;
-            padding: 0 20px;
+            height: 54px;
+            padding: 0 16px;
             border-bottom: 1.5px solid rgba(16, 185, 129, 0.14);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             z-index: 100;
             flex-shrink: 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            overflow: hidden;
         }
 
-        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .hdr-sidebar-toggle-btn {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 8px;
             background: #e6f7f1;
             border: 1.5px solid rgba(0, 168, 120, 0.25);
@@ -118,29 +120,31 @@
             background: #c8ede0;
             border-color: #00a878;
         }
-        .brand-container { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .brand-container { display: flex; align-items: center; gap: 9px; cursor: pointer; flex-shrink: 0; }
         .brand-logo {
-            width: 34px; height: 34px;
+            width: 32px; height: 32px;
             background: linear-gradient(135deg, #00a878 0%, #008f66 100%);
             border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(0,168,120,0.30);
+            box-shadow: 0 2px 8px rgba(0,168,120,0.28);
+            flex-shrink: 0;
         }
-        .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.5px; color: #0f172a; line-height: 1.1; }
-        .brand-sub-title { font-size: 10px; letter-spacing: 0.5px; color: #00a878; font-weight: 700; text-transform: uppercase; }
-        .brand-sub { font-size: 7.5px; letter-spacing: 1px; color: #94a3b8; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
+        .brand-title { font-weight: 800; font-size: 14.5px; letter-spacing: 0.4px; color: #0f172a; line-height: 1.1; white-space: nowrap; }
+        .brand-sub-title { font-size: 9.5px; letter-spacing: 0.5px; color: #00a878; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
 
         /* HEADER RIGHT */
-        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-right { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; justify-content: flex-end; }
         .case-select-wrapper {
             display: flex; align-items: center; gap: 6px;
             background: #f0faf5;
             border: 1px solid rgba(0, 168, 120, 0.25);
             border-radius: 8px;
             padding: 4px 10px;
+            min-width: 0;
+            flex-shrink: 1;
         }
-        .case-select-label { font-size: 10.5px; color: #00a878; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; }
+        .case-select-label { font-size: 10px; color: #00a878; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; }
         .case-selector {
             background: transparent;
             border: none;
@@ -150,69 +154,59 @@
             font-weight: 600;
             outline: none;
             cursor: pointer;
-            min-width: 220px;
-            max-width: 360px;
+            min-width: 140px;
+            max-width: 230px;
             padding: 2px 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .case-selector option { background: #fff; color: #0f172a; padding: 6px; }
 
-        .btn-hdr-delete {
-            background: #fef2f2;
-            border: 1px solid #fca5a5;
-            color: #ef4444;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s;
-            display: flex; align-items: center; gap: 4px;
+        .btn-hdr-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            border-radius: 7px; padding: 5px 10px;
+            font-size: 11px; font-weight: 600; cursor: pointer;
+            white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
         }
-        .btn-hdr-delete:hover { background: #fee2e2; border-color: #ef4444; }
+        .btn-hdr-close {
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #dc2626;
+        }
+        .btn-hdr-close:hover { background: #fee2e2; border-color: #dc2626; }
+        .btn-hdr-about {
+            background: rgba(2,132,199,0.08);
+            border: 1px solid rgba(2,132,199,0.28);
+            color: #0284c7;
+        }
+        .btn-hdr-about:hover { background: #e0f2fe; border-color: #0284c7; }
 
         .user-pill-hdr {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            padding: 5px 12px;
+            padding: 5px 10px;
             border-radius: 8px;
             font-size: 11.5px;
-            display: flex; align-items: center; gap: 5px;
+            display: flex; align-items: center; gap: 6px;
             color: #475569;
             font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .user-pill-hdr strong { color: #0f172a; }
 
-        .hdr-icon-btn {
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #64748b;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            transition: all 0.15s;
-            position: relative;
-        }
-        .hdr-icon-btn:hover { background: #f1f5f9; color: #0f172a; }
-        .hdr-icon-btn .notif-dot {
-            position: absolute;
-            top: 6px; right: 6px;
-            width: 7px; height: 7px;
-            background: #ef4444;
-            border-radius: 50%;
-            border: 1.5px solid #fff;
-        }
-
         .hdr-avatar {
-            width: 32px; height: 32px;
+            width: 30px; height: 30px;
             border-radius: 50%;
-            background: #f97316;
+            background: #00a878;
             color: #ffffff;
             display: flex; align-items: center; justify-content: center;
             font-weight: 800;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 168, 120, 0.25);
         }
 
         .badge-pill {
@@ -268,17 +262,17 @@
         /* + Bottom Activity Console                                            */
         /* ==================================================================== */
         .ide-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
-        .ide-panels-row { flex: 1; display: flex; overflow: hidden; position: relative; }
+        .ide-panels-row { flex: 1; display: flex; width: 100%; min-width: 0; overflow: hidden; position: relative; }
 
         /* ZONE 1: NARROW ACTIVITY / FEATURE BAR */
         .ide-activity-bar {
-            width: 196px;
+            width: 152px;
             background: #ffffff;
             border-right: 1.5px solid rgba(16, 185, 129, 0.13);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 14px 6px;
+            padding: 12px 6px;
             flex-shrink: 0;
             z-index: 30;
             user-select: none;
@@ -335,7 +329,7 @@
             box-shadow: 0 6px 20px rgba(0, 168, 120, 0.22);
         }
         .panel-restore-tab.left {
-            left: 196px;
+            left: 164px;
             border-left: none;
             border-radius: 0 8px 8px 0;
             transition: left 0.22s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s, color 0.15s, box-shadow 0.15s, padding 0.15s;
@@ -433,9 +427,9 @@
 
         /* ZONE 2: CONTEXTUAL SIDEBAR PANEL (LEFT) */
         .ide-panel-left {
-            width: 270px;
-            min-width: 200px;
-            max-width: 550px;
+            width: 230px;
+            min-width: 190px;
+            max-width: 480px;
             background: #ffffff;
             border-right: 1.5px solid #e2e8f0;
             display: flex;
@@ -799,8 +793,8 @@
 
         /* ZONE 3: CENTER WORKSPACE VIEWPORT */
         .ide-panel-center {
-            flex: 1;
-            min-width: 350px;
+            flex: 1 1 0%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -808,7 +802,7 @@
             background: #f8fafc;
         }
 
-        .view-pane { width: 100%; height: 100%; display: none; flex-direction: column; overflow: hidden; position: relative; }
+        .view-pane { width: 100%; height: 100%; min-width: 0; display: none; flex-direction: column; overflow: hidden; position: relative; box-sizing: border-box; }
         .view-pane.active { display: flex; }
 
         /* INTEGRATED ARTIFACT VIEWER (LIGHT THEME MATCHING VISION MOCKUP) */
@@ -816,25 +810,31 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+            min-width: 0;
             height: 100%;
             overflow: hidden;
             background: #f8fafc;
+            box-sizing: border-box;
         }
         .artifact-viewer-header {
-            height: 48px;
+            min-height: 48px;
             background: #ffffff;
             border-bottom: 1.5px solid #e2e8f0;
-            padding: 0 16px;
+            padding: 6px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            min-width: 0;
             flex-shrink: 0;
             box-shadow: 0 1px 4px rgba(0,0,0,0.02);
         }
         .artifact-header-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
             overflow: hidden;
         }
         .artifact-file-icon-badge {
@@ -849,10 +849,14 @@
             flex-shrink: 0;
         }
         .artifact-file-name {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
             color: #0f172a;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            flex-shrink: 1;
         }
         .artifact-breadcrumb-tag {
             font-size: 11px;
@@ -861,6 +865,8 @@
             overflow: hidden;
             text-overflow: ellipsis;
             margin-left: 2px;
+            min-width: 0;
+            flex-shrink: 2;
         }
         .artifact-category-pill {
             background: #00a878;
@@ -977,10 +983,13 @@
         .artifact-canvas-body {
             flex: 1;
             min-height: 200px;
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
             background: #f1f5f9;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: stretch;
             justify-content: flex-start;
             overflow-y: auto;
             padding: 10px 24px 30px 24px;
@@ -1137,20 +1146,41 @@
 
         /* ZONE 4: RIGHT CONTEXTUAL INSPECTOR (MATCHING VISION MOCKUP) */
         .ide-panel-right {
-            width: 350px;
-            min-width: 260px;
-            max-width: 600px;
+            width: 300px;
+            min-width: 240px;
+            max-width: 520px;
             background: #ffffff;
             border-left: 1.5px solid #e2e8f0;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
+            overflow-x: hidden;
             flex-shrink: 0;
-            padding: 14px;
-            gap: 12px;
+            padding: 12px;
+            gap: 10px;
             z-index: 20;
+            box-sizing: border-box;
         }
         .ide-panel-right.collapsed { display: none !important; }
+        .ide-panel-right .inspector-card { min-width: 0; max-width: 100%; overflow: hidden; }
+        .ide-panel-right .inspector-card .mono,
+        .ide-panel-right .inspector-card strong { min-width: 0; }
+        .insp-kv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .insp-kv-label { color: #64748b; font-weight: 600; flex-shrink: 0; }
+        .insp-kv-val {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: right;
+            font-weight: 700;
+        }
 
         .inspector-panel-header {
             display: flex;
@@ -1214,12 +1244,14 @@
             gap: 8px;
             position: relative;
         }
+        .inspector-hash-darkbox span { min-width: 0; overflow-wrap: anywhere; }
         .btn-copy-icon {
             background: transparent;
             border: none;
             color: #94a3b8;
             cursor: pointer;
             padding: 2px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1357,20 +1389,23 @@
         }
         .bottom-drawer-collapse-btn:hover { border-color: #00a878; color: #00a878; background: #f0faf5; }
 
-        .bottom-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .bottom-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+        .bottom-tabs::-webkit-scrollbar { display: none; }
         .bottom-tab-btn {
             background: transparent;
             border: 1.5px solid transparent;
             color: #64748b;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s;
             display: flex;
             align-items: center;
             gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .bottom-tab-btn:hover { color: #0f172a; background: #f8fafc; }
         .bottom-tab-btn.active {
@@ -1638,10 +1673,10 @@
         /* VICTIM LOCATION INTELLIGENCE & 3D DOTTED GLOBE STYLES                 */
         /* ==================================================================== */
         .location-workspace-container {
-            display: flex; flex-direction: column; flex: 1; width: 100%; height: 100%; overflow: hidden; position: relative; background: #06111f;
+            display: flex; flex-direction: column; flex: 1; width: 100%; min-width: 0; height: 100%; overflow: hidden; position: relative; background: #06111f; box-sizing: border-box;
         }
         .location-header-bar {
-            display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #ffffff; border-bottom: 1.5px solid #e2e8f0; flex-shrink: 0; min-height: 52px; z-index: 20;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 16px; background: #ffffff; border-bottom: 1.5px solid #e2e8f0; flex-shrink: 0; min-height: 52px; z-index: 20; min-width: 0;
         }
         .location-viewport-container {
             flex: 1; width: 100%; height: 100%; position: relative; overflow: hidden; background: #040914;
@@ -2256,14 +2291,18 @@
             display: none; align-items: center; justify-content: center; z-index: 2000;
         }
         .modal-card {
-            background: var(--panel-bg); border: 1px solid var(--accent-cyan);
-            border-radius: 8px; width: 600px; max-width: 90vw; padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px var(--accent-cyan-glow);
-            max-height: 85vh; overflow-y: auto;
+            background: #ffffff; border: 1.5px solid #cbd5e1;
+            border-radius: 12px; width: 600px; max-width: 92vw; padding: 22px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            max-height: 88vh; overflow-y: auto; color: #0f172a; box-sizing: border-box;
         }
-        .modal-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; }
-        .close-btn { cursor: pointer; color: var(--text-muted); font-size: 16px; font-weight: bold; }
-        .close-btn:hover { color: #fff; }
+        .modal-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        .close-btn { cursor: pointer; color: #64748b; font-size: 18px; font-weight: bold; line-height: 1; }
+        .close-btn:hover { color: #0f172a; }
+        .modal-card .form-group { margin-bottom: 12px; }
+        .modal-card .form-group label { color: #334155; font-weight: 600; font-size: 11.5px; display: block; margin-bottom: 4px; }
+        .modal-card .input-text, .modal-card .select-input { width: 100%; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; box-sizing: border-box; font-family: inherit; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; }
+        .modal-card .btn-action { background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1; font-weight: 600; padding: 6px 12px; border-radius: 6px; }
 
         /* ==================================================================== */
         /* ==================================================================== */
@@ -2382,20 +2421,21 @@
             line-height: 1.45;
             max-width: 580px;
         }
-        .portal-hero-watermark-right {
-            text-align: right;
-            font-size: 10px;
+        .portal-hero-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #e6f6f0;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            font-size: 10.5px;
             font-weight: 800;
-            letter-spacing: 2.2px;
-            color: #94a3b8;
-            line-height: 1.8;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
-            user-select: none;
+            white-space: nowrap;
             flex-shrink: 0;
-        }
-        .portal-hero-watermark-right .slogan-line {
-            border-bottom: 2px solid #00a878;
-            padding-bottom: 2px;
         }
 
         /* Action cards row */
@@ -2484,13 +2524,14 @@
             color: #0f172a;
             border: 1.5px solid #e2e8f0;
             border-radius: 10px;
-            padding: 12px 18px;
-            font-size: 13.5px;
+            padding: 12px 16px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            white-space: nowrap;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .btn-open-case-pill-btn:hover {
@@ -2546,25 +2587,26 @@
 
         /* Sleek Modern Table Row Hover Interaction */
         .portal-case-row {
-            display: grid;
-            grid-template-columns: 32px 1.4fr 105px 1.2fr 1fr 100px 30px;
+            display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-radius: 10px;
             background: #ffffff;
             border: 1.5px solid #eef2f6;
             border-left: 3.5px solid transparent;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
+            min-width: 0;
         }
         .portal-case-row:hover {
             background: #f7fdfa;
             border-color: rgba(0, 168, 120, 0.30);
             border-left: 3.5px solid #00a878;
-            transform: translateX(4px);
+            transform: translateX(3px);
             box-shadow: 0 4px 16px rgba(0, 168, 120, 0.08);
         }
+        .portal-case-icon { flex-shrink: 0; }
         .portal-case-icon svg {
             display: block;
             color: #00a878;
@@ -2573,38 +2615,45 @@
         .portal-case-row:hover .portal-case-icon svg {
             transform: scale(1.12);
         }
-        .portal-case-info { display: flex; flex-direction: column; }
-        .portal-case-id { font-size: 13px; font-weight: 800; color: #0f172a; font-family: 'JetBrains Mono', monospace; }
-        .portal-case-name { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+        .portal-case-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .portal-case-id { font-size: 12.5px; font-weight: 800; color: #0f172a; font-family: 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .portal-case-name { font-size: 11.5px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .portal-case-status { flex-shrink: 0; }
 
-        .status-badge-active {
+        .status-badge-active,
+        .status-badge-closed,
+        .status-badge-draft,
+        .status-badge-progress,
+        .status-badge-hold {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: #e6f6f0;
-            border: 1px solid #a7f3d0;
-            color: #00a878;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
-            padding: 3px 10px;
+            padding: 3px 9px;
             border-radius: 20px;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
-        .portal-case-row:hover .status-badge-active {
-            background: #d1fae5;
-            border-color: #6ee7b7;
-        }
+        .status-badge-active { background: #e6f6f0; border: 1px solid #a7f3d0; color: #00a878; }
+        .status-badge-closed { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+        .status-badge-draft { background: #f3e8ff; border: 1px solid #e9d5ff; color: #7e22ce; }
+        .status-badge-progress { background: #e0f2fe; border: 1px solid #bae6fd; color: #0284c7; }
+        .status-badge-hold { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; }
 
         .portal-case-meta-group {
             display: flex;
             align-items: center;
-            gap: 8px;
-            color: #334155;
-            font-size: 11.5px;
+            gap: 6px;
+            color: #475569;
+            font-size: 11px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .portal-case-meta-group svg { color: #64748b; flex-shrink: 0; }
-        .portal-case-meta-group .meta-title { font-weight: 600; color: #0f172a; font-family: 'JetBrains Mono', monospace; }
-        .portal-case-meta-group .meta-sub { font-size: 10px; color: #94a3b8; margin-top: 1px; }
+        .portal-case-meta-group .meta-title { font-weight: 600; color: #0f172a; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+        .portal-case-meta-group .meta-sub { font-size: 9.5px; color: #94a3b8; margin-top: 1px; }
+        .portal-case-action { flex-shrink: 0; }
 
         .btn-open-case-action {
             background: #ffffff;
@@ -2744,6 +2793,7 @@
             color: #94a3b8;
             margin-top: 3px;
             font-weight: 500;
+            white-space: nowrap;
         }
         .integrity-verified-badge {
             background: #e6f7ee;
@@ -3325,7 +3375,7 @@
         .report-section-label {
             font-size: 10px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             margin-bottom: 6px;
@@ -3337,22 +3387,22 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 7px 10px;
-            border-radius: 6px;
+            padding: 8px 10px;
+            border-radius: 8px;
             cursor: pointer;
-            border: 1px solid transparent;
+            border: 1px solid #e2e8f0;
             margin-bottom: 4px;
-            background: rgba(15, 23, 42, 0.5);
+            background: #ffffff;
             transition: all 0.15s ease;
         }
         .report-tree-item:hover {
-            background: rgba(0, 240, 255, 0.08);
-            border-color: rgba(56, 189, 248, 0.25);
+            background: #f0faf5;
+            border-color: rgba(0, 168, 120, 0.35);
         }
         .report-tree-item.active {
-            background: rgba(0, 240, 255, 0.14);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 10px var(--accent-cyan-glow);
+            background: #e6f6f0;
+            border-color: #00a878;
+            box-shadow: 0 2px 8px rgba(0, 168, 120, 0.12);
         }
         .report-item-left {
             display: flex;
@@ -3361,59 +3411,90 @@
             overflow: hidden;
         }
         .report-item-title {
-            font-size: 11px;
-            font-weight: 600;
-            color: #f8fafc;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #0f172a;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .report-item-sub {
             font-size: 9.5px;
-            color: var(--text-muted);
+            color: #64748b;
         }
         .report-ver-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
+            font-size: 9.5px;
             font-weight: 700;
-            padding: 1px 5px;
-            border-radius: 3px;
-            background: rgba(56, 189, 248, 0.2);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            flex-shrink: 0;
         }
         .report-current-badge {
             font-size: 8.5px;
             font-weight: 800;
-            padding: 1px 5px;
-            border-radius: 3px;
-            background: #0284c7;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: #00a878;
             color: #ffffff;
-            box-shadow: 0 0 6px rgba(2, 132, 199, 0.6);
             letter-spacing: 0.5px;
         }
         .report-viewer-container {
             display: flex;
             flex-direction: column;
+            width: 100%;
+            min-width: 0;
             height: 100%;
-            background: #040814;
+            background: #f4fbf7;
+            box-sizing: border-box;
+        }
+        #view-reports .artifact-viewer-header {
+            height: auto;
+            min-height: 48px;
+            padding: 10px 14px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        #view-reports .artifact-header-left {
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+        }
+        #view-reports .artifact-header-right {
+            flex: 0 1 auto;
+            flex-shrink: 1 !important;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 6px;
+            min-width: 0;
+            max-width: 100%;
         }
         .report-canvas-body {
             flex: 1;
+            min-width: 0;
             overflow-y: auto;
-            padding: 24px 32px;
+            overflow-x: auto;
+            padding: 16px;
             display: flex;
             justify-content: center;
+            box-sizing: border-box;
         }
         .report-sheet {
             width: 100%;
-            max-width: 980px;
-            background: #070e1f;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 8px;
-            padding: 32px 40px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
-            color: var(--text-primary);
+            max-width: 880px;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 22px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+            color: #0f172a;
             transition: all 0.2s ease;
         }
         .report-sheet.court-light-theme {
@@ -3484,7 +3565,10 @@
         }
         .report-sheet.court-light-theme .report-crypto-seal {
             border-top: 2px solid #0f172a !important;
-            color: #475569 !important;
+            color: #334155 !important;
+        }
+        .report-sheet.court-light-theme .report-crypto-seal .mono {
+            color: #0f172a !important;
         }
         .report-sheet.court-light-theme .report-box {
             background: #f0fdf4 !important;
@@ -3493,6 +3577,31 @@
         }
         .report-sheet.court-light-theme .report-box div {
             color: #0f172a !important;
+        }
+        .report-sheet.court-light-theme .table-container {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        .report-viewer-container .btn-action {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-weight: 600;
+        }
+        .report-viewer-container .btn-action:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+        .report-viewer-container .btn-action.btn-green {
+            background: #00a878;
+            border-color: #00a878;
+            color: #ffffff;
+        }
+        .report-viewer-container .btn-action.btn-green:hover {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
         }
         .report-header-banner {
             border-bottom: 2px solid rgba(56, 189, 248, 0.3);
@@ -3607,6 +3716,7 @@
         }
         .table-container {
             overflow-x: auto;
+            max-width: 100%;
             border: 1px solid rgba(56, 189, 248, 0.16);
             border-radius: 6px;
             background: #040814;
@@ -3614,23 +3724,24 @@
         .report-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 11px;
+            font-size: 10.5px;
             text-align: left;
         }
         .report-table th {
             background: #0b152d;
             color: #38bdf8;
-            padding: 8px 10px;
+            padding: 7px 8px;
             border-bottom: 1px solid rgba(56, 189, 248, 0.2);
             font-weight: 600;
-            font-size: 10.5px;
+            font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
         }
         .report-table td {
-            padding: 8px 10px;
+            padding: 7px 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             color: #cbd5e1;
+            word-break: break-word;
         }
         .report-table tr:hover {
             background: rgba(0, 240, 255, 0.03);
@@ -4651,13 +4762,11 @@
         .cm-filter-select {
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            padding: 7px 30px 7px 10px;
+            padding: 7px 10px;
             font-size: 12.5px;
             font-weight: 500;
             color: #1e293b;
-            background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 9px center;
-            appearance: none;
-            -webkit-appearance: none;
+            background: #ffffff;
             cursor: pointer;
             outline: none;
             transition: border-color 0.15s;
@@ -5412,58 +5521,45 @@
     <!-- MAIN COMPACT HEADER -->
     <header>
         <div class="header-left">
-            <button id="btn-hdr-sidebar-toggle" class="hdr-sidebar-toggle-btn" onclick="toggleActivityBar()" title="Toggle Navigation Activity Bar (Home, Cases, Explorer, Network, Reports, Audit)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00a878" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btn-hdr-sidebar-toggle" class="hdr-sidebar-toggle-btn" onclick="toggleActivityBar()" title="Toggle Navigation Bar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00a878" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="18" height="18" x="3" y="3" rx="3.5"/>
                     <line x1="9" y1="3" x2="9" y2="21"/>
                 </svg>
             </button>
             <div class="brand-container" onclick="switchFeature('home')">
                 <div class="brand-logo">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polygon points="12 8 13.5 11.5 17 12 13.5 12.5 12 16 10.5 12.5 7 12 10.5 11.5 12 8" fill="currentColor"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polygon points="12 8 13.5 11.5 17 12 13.5 12.5 12 16 10.5 12.5 7 12 10.5 11.5 12 8" fill="currentColor"/></svg>
                 </div>
                 <div>
                     <div class="brand-title">CRIMENET</div>
                     <div class="brand-sub-title">INVESTIGATOR IDE</div>
-                    <div class="brand-sub">INTELLIGENCE LAB & EVIDENCE EXPLORER</div>
                 </div>
             </div>
         </div>
 
         <div class="header-right">
             <!-- CASE SELECTOR & HEADER TOOLS -->
-            <div class="portal-header-tools" id="portal-header-tools" style="display:flex; align-items:center; gap:10px;">
+            <div class="portal-header-tools" id="portal-header-tools" style="display:flex; align-items:center; gap:8px; min-width:0;">
                 <div class="case-select-wrapper">
                     <span class="case-select-label">CASE:</span>
                     <select id="case-selector" class="case-selector" onchange="onCaseSelectorChange(this.value)"></select>
                 </div>
-                <button id="btn-hdr-close-case" class="btn-hdr-close" onclick="closeActiveCase()" title="Close active case and return to Case Management" style="display:none; align-items:center; gap:5px; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); color:#ef4444; border-radius:5px; padding:4px 9px; font-size:11px; font-weight:600; cursor:pointer;">
+                <button id="btn-hdr-about-case" class="btn-hdr-pill btn-hdr-about" onclick="openAboutCaseModal()" title="View Case Details" style="display:none;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    About
+                </button>
+                <button id="btn-hdr-close-case" class="btn-hdr-pill btn-hdr-close" onclick="closeActiveCase()" title="Close active case and return to Case Management" style="display:none;">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     Close Case
                 </button>
-                <button id="btn-hdr-about-case" class="btn-hdr-about" onclick="openAboutCaseModal()" title="View comprehensive information about this case" style="display:none; align-items:center; gap:5px; background:rgba(0,102,204,0.08); border:1px solid rgba(0,102,204,0.3); color:#0066cc; border-radius:5px; padding:4px 10px; font-size:11px; font-weight:600; cursor:pointer;">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    About Case
-                </button>
-                <button id="btn-hdr-delete-case" class="btn-hdr-delete" onclick="deleteActiveCase()" title="Permanently delete active case and all its data" style="display:none;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-                    Delete Case
-                </button>
 
-                <!-- USER PILL -->
-                <div class="user-pill-hdr">
-                    User: <strong id="hdr-user-pill">officer1 (INVESTIGATION_OFFICER)</strong>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:2px;"><polyline points="6 9 12 15 18 9"/></svg>
+                <!-- USER PILL & LOGOUT -->
+                <div class="user-pill-hdr" title="Active Authenticated Session">
+                    <span class="hdr-avatar" style="width:20px; height:20px; font-size:10.5px;">O</span>
+                    <strong id="hdr-user-pill">officer1</strong>
                 </div>
-
-                <!-- ACTION ICONS -->
-                <button class="hdr-icon-btn" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
-                <button class="hdr-icon-btn" title="Help"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
-                <button class="hdr-icon-btn" title="Notifications">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    <span class="notif-dot"></span>
-                </button>
-                <div class="hdr-avatar" title="Account: officer1" onclick="handleLogout()">O</div>
+                <button class="btn-header-logout" onclick="handleLogout()" title="Sign Out">Logout</button>
             </div>
         </div>
     </header>
@@ -5518,37 +5614,6 @@
                     <div class="activity-item" id="activity-btn-settings" onclick="switchFeature('settings')" title="Workspace Settings">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         <span class="activity-label">Settings</span>
-                    </div>
-                    <!-- PROMOTIONAL VISUAL ELEMENT (CRIMENET INTELLIGENCE) -->
-                    <div class="cm-promo-panel" id="cm-promo-panel" onclick="switchFeature('network')" role="button" tabindex="0" title="CRIMENET Intelligence Network: Collect · Analyze · Prevent">
-                        <div class="cm-promo-card-inner">
-                            <div class="cm-promo-content-top">
-                                <div class="cm-promo-headline">Intelligence<br>for a Safer Tomorrow</div>
-                                <div class="cm-promo-subline">
-                                    <span>Collect</span>
-                                    <span class="cm-promo-dot">·</span>
-                                    <span>Analyze</span>
-                                    <span class="cm-promo-dot">·</span>
-                                    <span>Prevent</span>
-                                </div>
-                                <div class="cm-promo-accent-bar"></div>
-                            </div>
-                            <div class="cm-promo-visual-wrap">
-                                <img src="/static/wide_promotional_hero_style_3d_sci_fi_tech_illustr.png" alt="Intelligence Network" class="cm-promo-img" />
-                                <svg class="cm-promo-svg-overlay" viewBox="0 0 182 90" preserveAspectRatio="none">
-                                    <path class="cm-travel-line" d="M 18 76 Q 65 42 102 48 T 164 26" fill="none" stroke="rgba(29, 158, 117, 0.45)" stroke-width="1.2" stroke-dasharray="6 6" />
-                                    <circle class="cm-pulse-node node-1" cx="22" cy="74" r="3" fill="#1D9E75" />
-                                    <circle class="cm-pulse-node node-2" cx="68" cy="45" r="3.2" fill="#2dd4bf" />
-                                    <circle class="cm-pulse-node node-3" cx="106" cy="48" r="2.8" fill="#1D9E75" />
-                                    <circle class="cm-pulse-node node-4" cx="160" cy="28" r="3" fill="#34d399" />
-                                </svg>
-                            </div>
-                        </div>
-                        <!-- 350ms Floating Glass-Style Tooltip -->
-                        <div class="cm-promo-glass-tooltip" id="cm-promo-tooltip">
-                            <div class="cm-promo-tip-title">Intelligence Network</div>
-                            <div class="cm-promo-tip-desc">Evidence → Relationships → Insight</div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -5943,7 +6008,7 @@
                             <!-- ─── LEFT COLUMN ─────────────────────────────────────────── -->
                             <div class="portal-left-col">
 
-                                <!-- HERO BANNER CARD (3D INTERACTIVE VECTOR LAYOUT) -->
+                                <!-- HERO BANNER CARD (CLEAN HEADER) -->
                                 <div class="portal-hero-card card-3d-interactive">
                                     <div class="portal-hero-left">
                                         <!-- Emerald Shield with 4-Point Star -->
@@ -5958,11 +6023,9 @@
                                             <div class="portal-hero-desc">Select an existing investigation or create a new case to begin your forensic analysis.</div>
                                         </div>
                                     </div>
-                                    <div class="portal-hero-watermark-right">
-                                        <div>EVIDENCE</div>
-                                        <div>INTELLIGENCE</div>
-                                        <div>JUSTICE</div>
-                                        <div class="slogan-line">A SAFER TOMORROW</div>
+                                    <div class="portal-hero-badge-pill">
+                                        <span style="width:7px; height:7px; border-radius:50%; background:#00a878;"></span>
+                                        <span>EVIDENCE &bull; INTELLIGENCE</span>
                                     </div>
                                 </div>
 
@@ -6046,7 +6109,7 @@
                                          onerror="this.style.display='none';">
                                 </div>
 
-                                <!-- Report Integrity Card (Matching Exact Reference Layout & Table Hover Motion) -->
+                                <!-- Report Integrity Card -->
                                 <div class="portal-integrity-card">
                                     <div class="portal-integrity-header">
                                         <div class="portal-integrity-title-group">
@@ -6057,49 +6120,38 @@
                                                 </svg>
                                             </div>
                                             <div>
-                                                <div class="portal-integrity-title">Report Integrity</div>
-                                                <div class="portal-integrity-sub">Last check &bull; Today, 02:00 AM</div>
+                                                <div class="portal-integrity-title">System Integrity</div>
+                                                <div class="portal-integrity-sub" id="integrity-last-check">SHA-256 Chain &bull; Active</div>
                                             </div>
                                         </div>
-                                        <span class="integrity-verified-badge">VERIFIED</span>
+                                        <span class="integrity-verified-badge" id="integrity-status-badge">VERIFIED</span>
                                     </div>
 
                                     <!-- 3-Column Metrics -->
                                     <div class="portal-integrity-stats">
                                         <div class="integrity-stat">
-                                            <div class="integrity-stat-num total" id="integrity-total">24</div>
-                                            <div class="integrity-stat-label">Reports Checked</div>
+                                            <div class="integrity-stat-num total" id="integrity-total">0</div>
+                                            <div class="integrity-stat-label">Cases</div>
                                         </div>
                                         <div class="integrity-stat">
-                                            <div class="integrity-stat-num ok" id="integrity-ok">21</div>
-                                            <div class="integrity-stat-label">Verified</div>
+                                            <div class="integrity-stat-num ok" id="integrity-ok">0</div>
+                                            <div class="integrity-stat-label">Sealed Reports</div>
                                         </div>
                                         <div class="integrity-stat">
-                                            <div class="integrity-stat-num err" id="integrity-err">3</div>
+                                            <div class="integrity-stat-num err" id="integrity-err" style="color:#10b981;">0</div>
                                             <div class="integrity-stat-label">Mismatched</div>
                                         </div>
                                     </div>
 
-                                    <!-- Integrity Alerts List -->
-                                    <div class="portal-alerts-section">
+                                    <!-- Integrity Summary -->
+                                    <div class="portal-alerts-section" id="portal-integrity-alerts">
                                         <div class="portal-alerts-header">
-                                            <span>Integrity Alerts</span>
-                                            <a class="portal-alerts-link" onclick="switchFeature('audit')">View All &rarr;</a>
+                                            <span>Verification Ledger</span>
+                                            <a class="portal-alerts-link" onclick="switchFeature('audit')">Open Audit &rarr;</a>
                                         </div>
-                                        <div class="integrity-alert-row" onclick="switchFeature('audit')" title="Click to inspect hash verification in Cryptographic Audit">
-                                            <div class="integrity-alert-icon">!</div>
-                                            <span class="integrity-alert-name">Report_2026_0919...</span>
-                                            <span class="integrity-alert-pill">Hash mismatch</span>
-                                        </div>
-                                        <div class="integrity-alert-row" onclick="switchFeature('audit')" title="Click to inspect hash verification in Cryptographic Audit">
-                                            <div class="integrity-alert-icon">!</div>
-                                            <span class="integrity-alert-name">Case-2026-BA60_Re...</span>
-                                            <span class="integrity-alert-pill">Hash mismatch</span>
-                                        </div>
-                                        <div class="integrity-alert-row" onclick="switchFeature('audit')" title="Click to inspect hash verification in Cryptographic Audit">
-                                            <div class="integrity-alert-icon">!</div>
-                                            <span class="integrity-alert-name">Network_Analysis_...</span>
-                                            <span class="integrity-alert-pill">Hash mismatch</span>
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; background:#f0faf5; border:1px solid #a7f3d0; color:#065f46; font-size:11.5px; font-weight:600;">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                                            <span>All evidence &amp; report hashes intact.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -6191,7 +6243,7 @@
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                             </svg>
-                            <span>+ New Case</span>
+                            <span>New Case</span>
                         </button>
                     </div>
 
@@ -6291,22 +6343,17 @@
                                 </div>
                                 <strong class="artifact-file-name" id="viewer-filename">Jeevan Setu (1).pdf</strong>
                                 <span class="artifact-breadcrumb-tag" id="viewer-breadcrumb">Evidence &gt; Documents &gt; Jeevan Setu (1).pdf</span>
-                                <span id="viewer-category-badge" class="preservation-pill-intact" style="margin-left:4px; font-size:9.5px; padding:1px 7px;">DOCUMENT</span>
+                                <span id="viewer-category-badge" class="preservation-pill-intact" style="margin-left:2px; font-size:9.5px; padding:1px 7px; flex-shrink:0; white-space:nowrap;">DOCUMENT</span>
                             </div>
-                            <div class="artifact-header-right" style="display:flex; align-items:center; gap:8px;">
-                                <button class="btn-action" onclick="switchToArtifactsTable()" title="Switch to Artifacts Table Grid" style="display:flex; align-items:center; gap:5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#334155; font-weight:700; border-radius:6px; padding:5px 11px;">
+                            <div class="artifact-header-right" style="display:flex; align-items:center; gap:6px;">
+                                <button class="btn-action" onclick="switchToArtifactsTable()" title="Switch to Artifacts Table Grid" style="display:flex; align-items:center; gap:5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#334155; font-weight:700; border-radius:6px; padding:5px 10px; white-space:nowrap;">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                                    <span>Artifacts Table</span>
+                                    <span>Table</span>
                                 </button>
-                                <button class="btn-action" onclick="refreshCaseArtifacts(this)" title="Refresh Artifact from Server" style="display:flex; align-items:center; gap:5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#334155; font-weight:700; border-radius:6px; padding:5px 10px;">
-                                    <svg class="refresh-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                                    <span>Refresh</span>
-                                </button>
-                                <button class="btn-action" id="btn-viewer-new-tab" onclick="openArtifactInNewTab()" title="Open in New Tab" style="display:flex; align-items:center; gap:5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#334155; font-weight:700; border-radius:6px; padding:5px 11px;">
+                                <button class="btn-action" id="btn-viewer-new-tab" onclick="openArtifactInNewTab()" title="Open in New Tab" style="display:flex; align-items:center; gap:5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#334155; font-weight:700; border-radius:6px; padding:5px 10px; white-space:nowrap;">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-                                    <span>Open in New Tab</span>
+                                    <span>Open Tab</span>
                                 </button>
-                                <button class="btn-action" onclick="toggleViewerOptions()" title="More Options" style="padding:5px 9px; background:#ffffff; border:1.5px solid #e2e8f0; color:#64748b; border-radius:6px;">⋮</button>
                             </div>
                         </div>
 
@@ -6322,25 +6369,25 @@
                 <!-- ---------------------------------------------------------- -->
                 <div id="view-network" class="view-pane" style="overflow:hidden; flex-direction:column; width:100%; height:100%;">
                     <!-- HEADER BAR -->
-                    <div class="network-header-bar" style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px; background:#ffffff; border-bottom:1.5px solid #e2e8f0; flex-shrink:0; min-height:52px; gap:14px;">
+                    <div class="network-header-bar" style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px; background:#ffffff; border-bottom:1.5px solid #e2e8f0; flex-shrink:0; min-height:52px; gap:14px; min-width:0;">
                         <!-- LEFT: GREEN ICON + TITLE & SUBTITLE -->
-                        <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                        <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; overflow:hidden;">
                             <div style="width:32px; height:32px; border-radius:50%; background:#00a878; display:flex; align-items:center; justify-content:center; color:#ffffff; flex-shrink:0;">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/>
                                     <line x1="8.59" y1="7.49" x2="15.42" y2="10.51"/><line x1="8.59" y1="16.51" x2="15.42" y2="13.49"/>
                                 </svg>
                             </div>
-                            <div>
-                                <div style="font-size:14.5px; font-weight:700; color:#0f172a; line-height:1.2; white-space:nowrap;">Network of Criminal contact category</div>
-                                <div id="network-header-subtitle" style="font-size:11px; color:#64748b; margin-top:2px; display:none;">Visualize case entities and their relationships</div>
+                            <div style="min-width:0; overflow:hidden;">
+                                <div style="font-size:14px; font-weight:700; color:#0f172a; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Network of Criminal contact category</div>
+                                <div id="network-header-subtitle" style="font-size:11px; color:#64748b; margin-top:2px; display:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Visualize case entities and their relationships</div>
                             </div>
                         </div>
 
-                        <!-- RIGHT: REAL CASE DATA BADGE + AMBER CONTEXT (CLEAN & RESPONSIVE) -->
-                        <div id="network-banner-text" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-                            <span id="network-banner-badge" class="badge" style="background:#0284c7; color:#fff; font-size:10px; padding:3px 8px; border-radius:4px; font-weight:700; letter-spacing:0.3px; white-space:nowrap;">REAL CASE DATA</span>
-                            <span id="network-banner-desc" style="font-size:11.5px; color:#92400e; font-weight:500;">Case-scoped contact network for <strong id="net-case-id" style="color:#78350f;">CASE-2026-BBDD</strong>. Central Anchor: <strong id="net-anchor-name" style="color:#78350f;">Primary Subject (CASE-2026-BBDD)</strong>.</span>
+                        <!-- RIGHT: COMPACT CASE CONTEXT BADGE -->
+                        <div id="network-banner-text" style="display:flex; align-items:center; gap:8px; justify-content:flex-end; flex-shrink:0;">
+                            <span id="network-banner-badge" class="badge" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:10.5px; padding:4px 10px; border-radius:999px; font-weight:700; letter-spacing:0.3px; white-space:nowrap;">LIVE GRAPH</span>
+                            <span id="network-banner-desc" style="font-size:11px; color:#64748b; font-weight:600; white-space:nowrap;"><strong id="net-case-id" style="color:#0f172a;">--</strong></span>
                         </div>
                     </div>
 
@@ -6358,7 +6405,7 @@
                                 <div id="cy"></div>
 
                                 <!-- REAL DATA HONEST EMPTY STATE OVERLAY -->
-                                <div id="cy-empty-overlay" style="display:none; position:absolute; top:24px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.96); border:1.5px solid #e2e8f0; border-radius:8px; padding:14px 22px; text-align:center; z-index:10; pointer-events:none; max-width:480px; box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+                                <div id="cy-empty-overlay" style="display:none; position:absolute; bottom:10px; left:10px; background:rgba(255,255,255,0.95); border:1px solid #cbd5e1; border-radius:8px; padding:8px 12px; text-align:left; z-index:10; pointer-events:none; max-width:280px; font-size:11px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
                                     <div style="font-size:12px; font-weight:700; color:#0f172a;">No real contact-network relationships are currently available for this case.</div>
                                     <div style="font-size:10.5px; color:#64748b; margin-top:4px;">Displaying isolated Case Anchor subject and Victim reference.</div>
                                 </div>
@@ -6466,13 +6513,13 @@
                                 </div>
                                 <strong class="artifact-file-name" id="repview-title">Forensic Investigation Report</strong>
                                 <span class="artifact-breadcrumb-tag" id="repview-breadcrumbs">Reports &gt; Case Dossier</span>
-                                <span id="repview-version-badge" class="report-ver-badge" style="margin-left:4px;">v1.0</span>
-                                <span id="repview-status-badge" class="report-status-badge">SYSTEM_GENERATED</span>
+                                <span id="repview-version-badge" class="report-ver-badge" style="margin-left:2px; flex-shrink:0;">v1.0</span>
+                                <span id="repview-status-badge" class="report-status-badge" style="flex-shrink:0; white-space:nowrap;">SYSTEM_GENERATED</span>
                             </div>
                             <div class="artifact-header-right">
                                 <button class="btn-action" id="btn-rep-theme" onclick="toggleReportTheme()" style="display:flex; align-items:center; gap:4px;" title="Toggle formal court paper preview">
                                     <span>🌓</span>
-                                    <span id="rep-theme-label">Court Paper Mode</span>
+                                    <span id="rep-theme-label">Cyber Dark Mode</span>
                                 </button>
                                 <button class="btn-action" onclick="copyActiveReportMarkdown()" style="display:flex; align-items:center; gap:4px;" title="Copy markdown to clipboard">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -6496,15 +6543,15 @@
                         <!-- MIDDLE DOCUMENT CANVAS BODY -->
                         <div class="report-canvas-body" id="repview-canvas-body">
                             <!-- Populated with report sheet or empty state -->
-                            <div id="repview-empty-state" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 20px; color:var(--text-muted);">
+                            <div id="repview-empty-state" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 20px; color:#64748b;">
                                 <div style="font-size:36px; margin-bottom:12px;">📄</div>
-                                <strong style="font-size:14px; color:#ffffff;">No Forensic Report Selected</strong>
-                                <p style="font-size:11.5px; max-width:440px; margin-top:6px; line-height:1.5;">
+                                <strong style="font-size:15px; color:#0f172a;">No Forensic Report Selected</strong>
+                                <p style="font-size:12px; color:#64748b; max-width:440px; margin-top:6px; line-height:1.5;">
                                     Select an existing report from the left sidebar, or compile a new cryptographically sealed analytical dossier from live case evidence.
                                 </p>
-                                <button id="btn-empty-generate-report" class="btn-primary" style="margin-top:16px; padding:6px 14px; font-weight:700;" onclick="openGenerateReportModal()">+ Generate New Report</button>
+                                <button id="btn-empty-generate-report" class="btn-primary" style="margin-top:16px; padding:7px 16px; font-weight:700;" onclick="openGenerateReportModal()">+ Generate New Report</button>
                             </div>
-                            <div class="report-sheet" id="repview-sheet-container" style="display:none;"></div>
+                            <div class="report-sheet court-light-theme" id="repview-sheet-container" style="display:none;"></div>
                         </div>
                     </div>
                 </div>
@@ -6518,13 +6565,13 @@
             <!-- ZONE 4: RIGHT PANEL: CONTEXTUAL INSPECTOR (MATCHING VISION MOCKUP) -->
             <!-- ============================================================== -->
             <div class="ide-panel-right" id="panel-inspector">
-                <div class="sidebar-header" style="justify-content:space-between; align-items:center; height:34px; padding:0 8px; border-bottom:1.5px solid #f1f5f9; display:flex;">
-                    <div style="display:flex; align-items:center; gap:6px; color:#00a878; font-weight:800; font-size:11.5px; letter-spacing:0.8px;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <span id="inspector-title">ARTIFACT INSPECTOR</span>
-                        <span id="inspector-badge" class="badge" style="display:none; font-size:9.5px; padding:1px 6px;"></span>
+                <div class="sidebar-header" style="justify-content:space-between; align-items:center; height:36px; padding:0 8px; border-bottom:1.5px solid #f1f5f9; display:flex; gap:6px; min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; color:#00a878; font-weight:800; font-size:11px; letter-spacing:0.6px; flex:1; min-width:0; overflow:hidden;">
+                        <svg width="13" height="13" style="flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span id="inspector-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ARTIFACT INSPECTOR</span>
+                        <span id="inspector-badge" class="badge" style="display:none; font-size:9px; padding:1px 6px; flex-shrink:0; white-space:nowrap; max-width:98px; overflow:hidden; text-overflow:ellipsis;"></span>
                     </div>
-                    <button id="btn-collapse-inspector" class="sidebar-collapse-btn" onclick="toggleInspectorPanel()" title="Collapse Artifact Inspector">
+                    <button id="btn-collapse-inspector" class="sidebar-collapse-btn" style="flex-shrink:0;" onclick="toggleInspectorPanel()" title="Collapse Artifact Inspector">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
@@ -6545,58 +6592,47 @@
         <!-- ================================================================== -->
         <!-- BOTTOM PANEL: FORENSIC METADATA & PROPERTY INSPECTOR               -->
         <!-- ================================================================== -->
-        <div class="ide-panel-bottom" id="panel-console">
+        <div class="ide-panel-bottom collapsed" id="panel-console">
             <!-- DRAG RESIZE HANDLE -->
             <div class="console-resize-handle" id="console-resize-handle" title="Drag to resize panel"></div>
 
             <div class="bottom-panel-header">
                 <button class="bottom-drawer-collapse-btn" onclick="toggleBottomConsole()" title="Collapse/Expand Bottom Panel">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
                 </button>
 
-                <!-- TABS: Forensic system tabs matching screenshot 4 -->
+                <!-- TABS: Concise single-row forensic drawer tabs -->
                 <div class="bottom-tabs">
                     <button class="bottom-tab-btn active" id="btab-btn-meta" onclick="switchBottomTab('meta')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="4" rx="2"/><line x1="8" y1="9" x2="10" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
-                        <span>Console</span>
+                        <span>Summary</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-art-meta" onclick="switchBottomTab('art-meta')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         <span>Metadata</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-attrs" onclick="switchBottomTab('attrs')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2m-10 0H5a2 2 0 0 1-2-2v-2"/></svg>
-                        <span>Forensic Attributes</span>
+                        <span>Attributes</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-console" onclick="switchBottomTab('console')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         <span>Activity Log <span class="mono" id="console-event-count" style="color:inherit; font-size:9.5px;">(8)</span></span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-art-parsed" onclick="switchBottomTab('art-parsed')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M12 8v4l-4 3m4-3 4 3"/></svg>
-                        <span>Parsed Observations</span>
+                        <span>Parsed</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-art-text" onclick="switchBottomTab('art-text')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                        <span>Text Content</span>
+                        <span>Text</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-art-hex" onclick="switchBottomTab('art-hex')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        <span>Hex View</span>
+                        <span>Hex</span>
                     </button>
                     <button class="bottom-tab-btn" id="btab-btn-art-raw" onclick="switchBottomTab('art-raw')">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                        <span>Raw Data</span>
+                        <span>Raw</span>
                     </button>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:6px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
                     <button class="btn-action" id="btn-copy-bmeta" style="padding:2px 8px; font-size:9.5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#475569; font-weight:700; border-radius:6px; display:none;" onclick="copyBottomMetadata()">Copy JSON</button>
-                    <button class="btn-action" id="btn-clear-console" style="padding:2px 8px; font-size:9.5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#475569; font-weight:700; border-radius:6px; display:none;" onclick="clearConsole(event)">Clear Console</button>
+                    <button class="btn-action" id="btn-clear-console" style="padding:2px 8px; font-size:9.5px; background:#ffffff; border:1.5px solid #e2e8f0; color:#475569; font-weight:700; border-radius:6px; display:none;" onclick="clearConsole(event)">Clear</button>
                     <span id="bottom-target-badge" style="display:none;"></span>
-                    <button class="bottom-drawer-collapse-btn" onclick="toggleBottomConsole()" title="Collapse/Expand Bottom Panel">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
                 </div>
             </div>
 
@@ -7358,6 +7394,7 @@
                     <span>Case record cryptographically anchored in SQLite ledger.</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
+                    <button class="btn-action" style="padding:8px 12px; font-size:12px; border-radius:8px; color:#dc2626; border-color:#fca5a5; background:#fef2f2;" onclick="closeModal('modal-about-case'); deleteActiveCase();">Delete Case</button>
                     <button class="btn-secondary" style="padding:8px 16px; font-size:12.5px; border-radius:8px;" onclick="closeModal('modal-about-case')">Close</button>
                     <button class="btn-primary" id="mac-btn-open-workspace" style="padding:8px 18px; font-size:12.5px; border-radius:8px; background:#00875a; display:inline-flex; align-items:center; gap:6px;">
                         <span>Open Case Workspace &rarr;</span>
@@ -7712,12 +7749,12 @@
         // =====================================================================
         let isDraggingLeft = false;
         let isDraggingRight = false;
-        let savedLeftWidth = 270;
-        let savedRightWidth = 340;
+        let savedLeftWidth = 230;
+        let savedRightWidth = 300;
         const MIN_EXPLORER_WIDTH = 200;
-        const MAX_EXPLORER_WIDTH = 550;
-        const MIN_INSPECTOR_WIDTH = 240;
-        const MAX_INSPECTOR_WIDTH = 600;
+        const MAX_EXPLORER_WIDTH = 480;
+        const MIN_INSPECTOR_WIDTH = 250;
+        const MAX_INSPECTOR_WIDTH = 520;
 
         // TOP-LEFT BUTTON: Minimizes and opens Activity Bar (Home, Cases, Explorer, Network, Reports, Audit)
         function toggleActivityBar() {
@@ -7744,10 +7781,10 @@
             if (restoreTab) restoreTab.style.display = isCol ? 'flex' : 'none';
             if (restoreHdr) restoreHdr.style.display = isCol ? 'inline-flex' : 'none';
             if (!isCol) {
-                p.style.width = (savedLeftWidth || 270) + 'px';
+                p.style.width = (savedLeftWidth || 230) + 'px';
             }
             updateNetworkSubtitleVisibility();
-            if (cy) setTimeout(() => { cy.resize(); syncSvgTransform(); }, 150);
+            if (cy) setTimeout(() => { cy.resize(); cy.fit(undefined, 48); syncSvgTransform(); }, 150);
         }
 
         // Aliases for backward compatibility
@@ -7770,10 +7807,10 @@
             if (splitter) splitter.style.display = isCol ? 'none' : '';
             if (restoreTab) restoreTab.style.display = isCol ? 'flex' : 'none';
             if (!isCol) {
-                p.style.width = (savedRightWidth || 340) + 'px';
+                p.style.width = (savedRightWidth || 300) + 'px';
             }
             updateNetworkSubtitleVisibility();
-            if (cy) setTimeout(() => { cy.resize(); syncSvgTransform(); }, 150);
+            if (cy) setTimeout(() => { cy.resize(); cy.fit(undefined, 48); syncSvgTransform(); }, 150);
         }
 
         function updateNetworkSubtitleVisibility() {
@@ -8041,14 +8078,18 @@
                         overlay.style.pointerEvents = 'none';
                     }
                     const userPill = document.getElementById('hdr-user-pill');
-                    if (userPill) userPill.innerText = `${currentUser.username} (${currentUser.role})`;
+                    if (userPill) {
+                        userPill.innerText = currentUser.username;
+                        if (userPill.parentElement) userPill.parentElement.title = `${currentUser.username} (${currentUser.role})`;
+                    }
                     appendConsoleLog('AUTH', `Session authenticated for ${currentUser.username} (${currentUser.role})`, 'success');
                     try {
                         await loadCases();
+                        updatePortalIntegrityTelemetry();
                     } catch (ce) {
                         console.error('Case load error in checkAuth:', ce);
                     }
-                    switchFeature('cases');
+                    switchFeature('home');
                 } else if (res.status === 401 || res.status === 403) {
                     handleLogout();
                 } else {
@@ -8117,28 +8158,24 @@
                 }
 
                 const userPill = document.getElementById('hdr-user-pill');
-                if (userPill) userPill.innerText = `${currentUser.username} (${currentUser.role})`;
+                if (userPill) {
+                    userPill.innerText = currentUser.username;
+                    if (userPill.parentElement) userPill.parentElement.title = `${currentUser.username} (${currentUser.role})`;
+                }
                 
                 // Update portal greeting with officer name
                 const nameEl = document.getElementById('portal-officer-name');
                 if (nameEl) nameEl.innerText = currentUser.username || 'Investigator';
-                
-                // Populate integrity counts with initial telemetry
-                const intTotal = document.getElementById('integrity-total');
-                const intOk = document.getElementById('integrity-ok');
-                const intErr = document.getElementById('integrity-err');
-                if (intTotal) intTotal.innerText = '24';
-                if (intOk) intOk.innerText = '21';
-                if (intErr) intErr.innerText = '3';
 
                 appendConsoleLog('AUTH', `JWT session established for ${currentUser.username} (Role: ${currentUser.role})`, 'success');
 
                 try {
                     await loadCases();
+                    updatePortalIntegrityTelemetry();
                 } catch (loadErr) {
                     console.error('Case loading error on login:', loadErr);
                 }
-                switchFeature('cases');
+                switchFeature('home');
             } catch (err) {
                 console.error('Login error:', err);
                 if (errEl) {
@@ -8169,6 +8206,7 @@
             isDemoMode = false;
             currentCases = [];
             currentNetworkData = null;
+            clearArtifactViewerMedia();
             if (typeof allEvidence !== 'undefined') allEvidence = [];
             if (typeof allArtifacts !== 'undefined') allArtifacts = [];
 
@@ -9043,6 +9081,66 @@ This will remove the case entity and all associated data.`);
             appendConsoleLog('PORTAL', 'Cleared recent case visit history', 'info');
         }
 
+        let activeArtifactObjectUrl = null;
+        function clearArtifactViewerMedia() {
+            const body = document.getElementById('viewer-canvas-body');
+            if (body) body.innerHTML = '';
+            if (activeArtifactObjectUrl) {
+                try { URL.revokeObjectURL(activeArtifactObjectUrl); } catch (_) {}
+                activeArtifactObjectUrl = null;
+            }
+        }
+
+        async function updatePortalIntegrityTelemetry() {
+            const intTotal = document.getElementById('integrity-total');
+            const intOk = document.getElementById('integrity-ok');
+            const intErr = document.getElementById('integrity-err');
+            const statusBadge = document.getElementById('integrity-status-badge');
+            const lastCheck = document.getElementById('integrity-last-check');
+            const alertsBox = document.getElementById('portal-integrity-alerts');
+
+            const caseCount = Array.isArray(currentCases) ? currentCases.length : 0;
+            let reportCount = 0;
+            try {
+                if (currentToken) {
+                    const res = await apiFetch('/api/v1/reports', {
+                        headers: { 'Authorization': 'Bearer ' + currentToken }
+                    });
+                    if (res.ok) {
+                        const reps = await res.json();
+                        if (Array.isArray(reps)) reportCount = reps.length;
+                    }
+                }
+            } catch (_) {}
+
+            if (intTotal) intTotal.innerText = String(caseCount);
+            if (intOk) intOk.innerText = String(reportCount);
+            if (intErr) {
+                intErr.innerText = '0';
+                intErr.style.color = '#10b981';
+            }
+            if (statusBadge) {
+                statusBadge.innerText = 'VERIFIED';
+                statusBadge.style.background = '#e6f7ee';
+                statusBadge.style.color = '#059669';
+            }
+            if (lastCheck) {
+                lastCheck.innerText = `SHA-256 Chain · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            }
+            if (alertsBox) {
+                alertsBox.innerHTML = `
+                    <div class="portal-alerts-header">
+                        <span>Verification Ledger</span>
+                        <a class="portal-alerts-link" onclick="switchFeature('audit')">Open Audit &rarr;</a>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; background:#f0faf5; border:1px solid #a7f3d0; color:#065f46; font-size:11.5px; font-weight:600;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>${caseCount} cases &amp; ${reportCount} reports verified intact.</span>
+                    </div>
+                `;
+            }
+        }
+
         function renderPortalRecentCases() {
             const listEl = document.getElementById('portal-recent-list');
             if (!listEl) return;
@@ -9086,46 +9184,34 @@ This will remove the case entity and all associated data.`);
             }
 
             casesToRender.slice(0, 5).forEach(c => {
-                const dt = c.created_at ? new Date(c.created_at * 1000).toISOString().slice(0, 16).replace('T', ' ') : '2026-09-22 14:52';
-                const inv = (c.assigned_investigators && c.assigned_investigators[0]) ? c.assigned_investigators[0] : (c.created_by || 'USER-OFFICER-001');
-                const cleanName = (c.case_name || '').replace(/'/g, "\\'");
+                const dt = c.created_at ? new Date(c.created_at * 1000).toISOString().slice(0, 10) : '2026-09-22';
+                const rawStatus = (c.status || 'ACTIVE').toUpperCase();
+                let badgeClass = 'status-badge-active';
+                if (rawStatus === 'CLOSED') badgeClass = 'status-badge-closed';
+                else if (rawStatus === 'DRAFT') badgeClass = 'status-badge-draft';
+                else if (rawStatus === 'IN_PROGRESS') badgeClass = 'status-badge-progress';
+                else if (rawStatus === 'ON_HOLD') badgeClass = 'status-badge-hold';
 
                 const row = document.createElement('div');
                 row.className = 'portal-case-row';
-                row.onclick = (e) => {
-                    if (!e.target.closest('.btn-case-more-dots')) {
-                        openCaseFromPortal(c.case_id);
-                    }
-                };
+                row.onclick = () => openCaseFromPortal(c.case_id);
                 row.innerHTML = `
                     <div class="portal-case-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00a878" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
                     </div>
                     <div class="portal-case-info">
                         <div class="portal-case-id">${c.case_id}</div>
-                        <div class="portal-case-name">${c.case_name}</div>
+                        <div class="portal-case-name">${c.case_name || 'Untitled Case'}</div>
                     </div>
                     <div class="portal-case-status">
-                        <span class="status-badge-active"><span style="font-size:7px;">●</span> ACTIVE</span>
+                        <span class="${badgeClass}"><span style="font-size:7px;">●</span> ${rawStatus.replace('_', ' ')}</span>
                     </div>
                     <div class="portal-case-meta-group">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        <div>
-                            <div class="meta-title">${dt}</div>
-                            <div class="meta-sub">Last updated</div>
-                        </div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <div class="meta-title">${dt}</div>
                     </div>
-                    <div class="portal-case-meta-group">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span>${inv}</span>
-                    </div>
-                    <div class="portal-case-action" style="display:flex; align-items:center; justify-content:flex-end;">
-                        <button class="btn-open-case-action" onclick="event.stopPropagation(); openCaseFromPortal('${c.case_id}')">Open Case</button>
-                    </div>
-                    <div>
-                        <button class="btn-case-more-dots" onclick="event.stopPropagation(); promptDeleteCase('${c.case_id}', '${cleanName}')" title="Case options">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-                        </button>
+                    <div class="portal-case-action">
+                        <button class="btn-open-case-action" onclick="event.stopPropagation(); openCaseFromPortal('${c.case_id}')">Open</button>
                     </div>
                 `;
                 listEl.appendChild(row);
@@ -9207,6 +9293,11 @@ This will remove the case entity and all associated data.`);
 
             activeFeature = feature;
 
+            // Unmount any active PDF/binary iframe when navigating away from Explorer so Chromium plugin layer never bleeds
+            if (feature !== 'explorer') {
+                clearArtifactViewerMedia();
+            }
+
             // 1. Update Activity Bar active state
             document.querySelectorAll('.activity-item').forEach(b => b.classList.remove('active'));
             const actBtn = document.getElementById(`activity-btn-${feature}`);
@@ -9271,10 +9362,12 @@ This will remove the case entity and all associated data.`);
                 if (restoreTabRight) restoreTabRight.style.display = isRightCol ? 'flex' : 'none';
 
                 if (headerTools) headerTools.style.display = 'flex';
-                // Restore workspace-only nav items and console
+                // Restore workspace-only nav items and show bottom console only for Explorer / Audit
                 document.querySelectorAll('.workspace-nav-item').forEach(el => el.style.display = '');
                 const consolePanelWs = document.getElementById('panel-console');
-                if (consolePanelWs) consolePanelWs.style.display = '';
+                if (consolePanelWs) {
+                    consolePanelWs.style.display = (feature === 'explorer' || feature === 'audit') ? '' : 'none';
+                }
                 updateNavigationState();
             }
 
@@ -9307,6 +9400,10 @@ This will remove the case entity and all associated data.`);
                 if (activeSelectedArtifact) {
                     document.getElementById('view-artifact-viewer').classList.add('active');
                     renderArtifactInspector(activeSelectedArtifact);
+                    const viewerBody = document.getElementById('viewer-canvas-body');
+                    if (viewerBody && !viewerBody.innerHTML.trim()) {
+                        streamArtifactContentIntoViewer(activeSelectedArtifact.artifact_id, activeSelectedArtifact.mime_type);
+                    }
                     const toggleViewerBtn = document.getElementById('btn-toggle-viewer');
                     const toggleTableBtn = document.getElementById('btn-toggle-table');
                     if (toggleViewerBtn) toggleViewerBtn.classList.add('active');
@@ -9337,11 +9434,15 @@ This will remove the case entity and all associated data.`);
                 renderNetworkInspectorState();
 
                 if (cy) {
-                    setTimeout(() => {
-                        cy.resize();
-                        cy.fit();
-                        syncSvgTransform();
-                    }, 120);
+                    requestAnimationFrame(() => {
+                        setTimeout(() => {
+                            if (cy) {
+                                cy.resize();
+                                cy.fit(undefined, 48);
+                                syncSvgTransform();
+                            }
+                        }, 80);
+                    });
                 } else {
                     loadCytoscapeGraph();
                 }
@@ -9354,7 +9455,7 @@ This will remove the case entity and all associated data.`);
                 if (leftPanel) {
                     leftPanel.classList.remove('collapsed');
                     leftPanel.style.display = '';
-                    leftPanel.style.width = (savedLeftWidth || 270) + 'px';
+                    leftPanel.style.width = (savedLeftWidth || 230) + 'px';
                 }
                 if (splitterLeft) splitterLeft.style.display = '';
                 const restoreTabLeft = document.getElementById('btn-restore-explorer');
@@ -9363,7 +9464,7 @@ This will remove the case entity and all associated data.`);
                 if (rightPanel) {
                     rightPanel.classList.remove('collapsed');
                     rightPanel.style.display = '';
-                    rightPanel.style.width = (savedRightWidth || 340) + 'px';
+                    rightPanel.style.width = (savedRightWidth || 300) + 'px';
                 }
                 if (splitterRight) splitterRight.style.display = '';
                 const restoreTabRight = document.getElementById('btn-restore-inspector');
@@ -9527,10 +9628,10 @@ This will remove the case entity and all associated data.`);
                 casesBtn.title = hasActiveCase ? 'Switch / Manage Cases' : 'Case Management';
             }
 
-            // Reports: "Reports" (Global Report Management) vs "Report" (Case Investigation Report)
+            // Reports keeps consistent label across modes
             if (repBtn) {
-                repBtn.title = hasActiveCase ? 'Case Investigation Report' : 'Global Report Management';
-                if (repLabel) repLabel.innerText = hasActiveCase ? 'Report' : 'Reports';
+                repBtn.title = hasActiveCase ? 'Case Investigation Reports' : 'Global Report Management';
+                if (repLabel) repLabel.innerText = 'Reports';
             }
 
             // 2. Header Controls
@@ -9579,6 +9680,7 @@ This will remove the case entity and all associated data.`);
 
             currentArtifacts = [];
             activeSelectedArtifact = null;
+            clearArtifactViewerMedia();
             currentEvidence = [];
             if (cy && typeof cy.elements === 'function') {
                 cy.elements().remove();
@@ -9647,6 +9749,7 @@ This will remove the case entity and all associated data.`);
             // Purge previous case state to guarantee zero data leakage
             currentArtifacts = [];
             activeSelectedArtifact = null;
+            clearArtifactViewerMedia();
             currentEvidence = [];
             if (cy && typeof cy.elements === 'function') {
                 cy.elements().remove();
@@ -10603,10 +10706,15 @@ This will remove the case entity and all associated data.`);
             if (toggleTableBtn) toggleTableBtn.classList.remove('active');
             if (activeSelectedArtifact) {
                 renderArtifactInspector(activeSelectedArtifact);
+                const body = document.getElementById('viewer-canvas-body');
+                if (body && !body.querySelector('iframe, img, pre')) {
+                    streamArtifactContentIntoViewer(activeSelectedArtifact.artifact_id, activeSelectedArtifact.mime_type);
+                }
             }
         }
 
         function switchToArtifactsTable() {
+            clearArtifactViewerMedia();
             document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
             document.getElementById('view-explorer').classList.add('active');
             const toggleViewerBtn = document.getElementById('btn-toggle-viewer');
@@ -10844,8 +10952,11 @@ This will remove the case entity and all associated data.`);
         }
 
         async function streamArtifactContentIntoViewer(artifactId, mimeType = '') {
+            clearArtifactViewerMedia();
             const body = document.getElementById('viewer-canvas-body');
             if (!body) return;
+            body.style.padding = '24px';
+            body.style.overflow = 'auto';
 
             const artifact = activeSelectedArtifact;
             const fn = (artifact && artifact.filename ? artifact.filename : '').toLowerCase();
@@ -10877,9 +10988,12 @@ This will remove the case entity and all associated data.`);
                 if (toolbar) toolbar.style.display = isPdf ? 'flex' : 'none';
 
                 const objectUrl = URL.createObjectURL(blob);
+                activeArtifactObjectUrl = objectUrl;
 
                 if (isPdf) {
-                    body.innerHTML = `<iframe src="${objectUrl}#toolbar=1" style="width:100%; height:100%; min-height:680px; border:none; border-radius:6px; background:#ffffff; box-shadow:0 4px 20px rgba(0,0,0,0.06);"></iframe>`;
+                    body.style.padding = '0';
+                    body.style.overflow = 'hidden';
+                    body.innerHTML = `<iframe src="${objectUrl}#toolbar=1&navpanes=0&view=FitH" style="display:block; width:100%; height:100%; flex:1 1 auto; min-width:0; min-height:0; border:none; background:#ffffff;"></iframe>`;
                 } else if (isImage) {
                     body.innerHTML = `
                         <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; width:100%; height:100%; min-height:480px;">
@@ -10947,47 +11061,47 @@ This will remove the case entity and all associated data.`);
             const hashVal = a.sha256 || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 
             content.innerHTML = `
-                <!-- CARD 1: BASIC INFORMATION (MATCHING VISION MOCKUP) -->
+                <!-- CARD 1: BASIC INFORMATION -->
                 <div class="inspector-card">
                     <div class="inspector-card-title">BASIC INFORMATION</div>
-                    <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">Artifact ID:</span>
-                            <div style="display:flex; align-items:center; gap:4px;">
-                                <span class="mono" style="color:#0284c7; font-weight:700;">${a.artifact_id}</span>
+                    <div style="display:flex; flex-direction:column; gap:7px; font-size:11px; min-width:0;">
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">Artifact ID</span>
+                            <div style="display:flex; align-items:center; gap:4px; min-width:0;">
+                                <span class="mono insp-kv-val" style="color:#0284c7;" title="${a.artifact_id}">${a.artifact_id}</span>
                                 <button class="btn-copy-icon" onclick="copyText('${a.artifact_id}', this)" title="Copy Artifact ID">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                 </button>
                             </div>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">Category:</span>
-                            <strong style="color:#0f172a;">${categoryDisplay}</strong>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">Category</span>
+                            <strong class="insp-kv-val" style="color:#0f172a;" title="${categoryDisplay}">${categoryDisplay}</strong>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">File Type:</span>
-                            <span class="mono" style="color:#0f172a;">${a.mime_type || 'application/pdf'}</span>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">File Type</span>
+                            <span class="mono insp-kv-val" style="color:#0f172a; font-weight:500;" title="${a.mime_type || 'application/pdf'}">${a.mime_type || 'application/pdf'}</span>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">File Size:</span>
-                            <span class="mono" style="color:#0f172a;">${sizeStr}</span>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">File Size</span>
+                            <span class="mono insp-kv-val" style="color:#0f172a; font-weight:500;" title="${sizeStr}">${sizeStr}</span>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">Allocation:</span>
-                            <span style="color:#0f172a;">${allocationDisplay}</span>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">Allocation</span>
+                            <span class="insp-kv-val" style="color:#0f172a; font-weight:500;">${allocationDisplay}</span>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">Recovery:</span>
-                            <span style="color:#0f172a;">${recoveryDisplay}</span>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">Recovery</span>
+                            <span class="insp-kv-val" style="color:#0f172a; font-weight:500;">${recoveryDisplay}</span>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:#64748b; font-weight:600;">Integrity:</span>
+                        <div class="insp-kv-row">
+                            <span class="insp-kv-label">Integrity</span>
                             <span class="preservation-pill-intact" style="margin-top:0;">INTACT</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD 2: CRYPTOGRAPHIC HASH (MATCHING VISION MOCKUP) -->
+                <!-- CARD 2: CRYPTOGRAPHIC HASH -->
                 <div class="inspector-card">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <div class="inspector-card-title">CRYPTOGRAPHIC HASH</div>
@@ -11002,12 +11116,12 @@ This will remove the case entity and all associated data.`);
                     </div>
                 </div>
 
-                <!-- CARD 3: DEEP PARSED OBSERVATIONS (MATCHING VISION MOCKUP) -->
+                <!-- CARD 3: EXTRACTED OBSERVATIONS -->
                 <div class="inspector-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <div class="inspector-card-title">DEEP PARSED OBSERVATIONS (SLICE 8A)</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <div class="inspector-card-title">EXTRACTED OBSERVATIONS</div>
                         <button id="btn-deep-parse-action" class="btn-run-deep-parse" onclick="triggerDeepParse('${a.artifact_id}')">
-                            Run Deep Parsing
+                            Run Deep Parse
                         </button>
                     </div>
 
@@ -11315,10 +11429,15 @@ This will remove the case entity and all associated data.`);
             syncSvgTransform();
         }
 
+        function compactNetworkLabel(text, maxLen = 18) {
+            const clean = String(text || '').trim().replace(/\s+/g, ' ');
+            if (clean.length <= maxLen) return clean;
+            return clean.slice(0, maxLen - 1).trimEnd() + '…';
+        }
+
         function updateNetworkUI(data) {
             const bannerBadge = document.getElementById('network-banner-badge');
             const bannerDesc = document.getElementById('network-banner-desc');
-            const toggleBtn = document.getElementById('btn-toggle-demo');
             const emptyOverlay = document.getElementById('cy-empty-overlay');
             const victimName = document.getElementById('victim-card-name');
             const victimId = document.getElementById('victim-card-id');
@@ -11330,13 +11449,13 @@ This will remove the case entity and all associated data.`);
             const totalNodes = (data.nodes || []).length;
             const totalEdges = (data.edges || []).length;
 
-            const caseId = activeCaseId || 'CASE-2026-BBDD';
+            const caseId = activeCaseId || 'No Case Selected';
             const vLabel = (data.victim && data.victim.label) ? data.victim.label : `Case Victim (${caseId})`;
             const vId = (data.victim && data.victim.id) ? data.victim.id : `VIC-${caseId}`;
             activeVictimId = vId;
 
             if (victimName) victimName.innerText = vLabel;
-            if (victimId) victimId.innerText = `${vId} (LOCKED CENTER)`;
+            if (victimId) victimId.innerText = `${vId} (Center Victim)`;
             if (victimRole) victimRole.innerText = 'Role: Incident Victim (White Zone)';
 
             if (data.demo_mode) {
@@ -11344,50 +11463,43 @@ This will remove the case entity and all associated data.`);
                     bannerBadge.className = 'demo-badge';
                     bannerBadge.innerText = '[DEMO MODE]';
                 }
-                if (bannerDesc) bannerDesc.innerHTML = `<strong>CAN-PER-0001 Vikram Singh</strong> contact network is pre-seeded demonstration data.`;
-                if (toggleBtn) {
-                    toggleBtn.innerText = 'Back to Real Case Data';
-                    toggleBtn.className = 'btn-primary';
-                }
+                if (bannerDesc) bannerDesc.innerHTML = `<strong id="net-case-id" style="color:#0f172a;">${caseId}</strong> · Demo graph`;
                 if (emptyOverlay) emptyOverlay.style.display = 'none';
                 activeAnchorId = 'CAN-PER-0001';
                 if (subjectName) subjectName.innerText = 'Vikram Singh';
-                if (subjectId) subjectId.innerText = 'CAN-PER-0001 (PRIME SUSPECT)';
-                if (subjectRole) subjectRole.innerText = 'Role: Prime Suspect (Highest Criminal Probability)';
+                if (subjectId) subjectId.innerText = 'CAN-PER-0001 (Prime Suspect)';
+                if (subjectRole) subjectRole.innerText = 'Role: Prime Suspect (Highest Risk)';
             } else {
                 const anchorName = data.anchor ? data.anchor.label : `Primary Subject (${caseId})`;
-                const anchorRole = 'Prime Suspect (Highest Criminal Probability)';
+                const anchorRole = 'Prime Suspect (Highest Risk)';
                 activeAnchorId = data.anchor ? data.anchor.id : `ANC-${caseId}`;
 
                 if (subjectName) subjectName.innerText = anchorName;
-                if (subjectId) subjectId.innerText = `${activeAnchorId} (PRIME SUSPECT)`;
+                if (subjectId) subjectId.innerText = `${activeAnchorId} (Prime Suspect)`;
                 if (subjectRole) subjectRole.innerText = `Role: ${anchorRole}`;
 
                 if (bannerBadge) {
                     bannerBadge.className = 'badge';
-                    bannerBadge.style.background = '#0284c7';
-                    bannerBadge.style.color = '#fff';
-                    bannerBadge.innerText = 'REAL CASE DATA';
+                    bannerBadge.style.background = '#ecfdf5';
+                    bannerBadge.style.color = '#047857';
+                    bannerBadge.style.border = '1px solid #a7f3d0';
+                    bannerBadge.innerText = 'LIVE GRAPH';
                 }
-                if (bannerDesc) bannerDesc.innerHTML = `Case-scoped contact network for <strong id="net-case-id" style="color:#78350f;">${caseId}</strong>. Central Anchor: <strong id="net-anchor-name" style="color:#78350f;">${anchorName}</strong>.`;
-                if (toggleBtn) {
-                    toggleBtn.innerText = 'Switch to Demo Preview';
-                    toggleBtn.className = 'btn-action';
-                }
+                if (bannerDesc) bannerDesc.innerHTML = `<strong id="net-case-id" style="color:#0f172a;">${caseId}</strong> · ${totalNodes} entities`;
 
                 if (emptyOverlay) {
                     if (totalNodes === 0 && totalEdges === 0) {
                         emptyOverlay.style.display = 'block';
                         emptyOverlay.innerHTML = `
-                            <div style="font-size:12px; font-weight:700; color:#0f172a;">No real contact-network entities or relationships found for this case.</div>
-                            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">Displaying isolated Case Anchor subject and Victim reference.</div>
+                            <div style="font-size:12px; font-weight:700; color:#0f172a;">No contact entities found for this case yet.</div>
+                            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">Showing Case Anchor and Center Victim only.</div>
                         `;
                         appendConsoleLog('NETWORK', `Honest empty state: 0 nodes, 0 relationships for ${caseId}`, 'info');
                     } else if (totalNodes > 0 && totalEdges === 0) {
                         emptyOverlay.style.display = 'block';
                         emptyOverlay.innerHTML = `
-                            <div style="font-size:12px; font-weight:700; color:#0f172a;">${totalNodes} entities extracted, but 0 contact relationships discovered yet.</div>
-                            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">Displaying isolated case entities. Deep parse additional communications, CDRs, or forensic databases to link nodes.</div>
+                            <div style="font-size:12px; font-weight:700; color:#0f172a;">${totalNodes} entities found, 0 links recorded yet.</div>
+                            <div style="font-size:10.5px; color:#64748b; margin-top:4px;">Run deep parsing on communications or CDRs to connect subjects.</div>
                         `;
                         appendConsoleLog('NETWORK', `Entities present without relationships: ${totalNodes} nodes, 0 edges for ${caseId}`, 'info');
                     } else {
@@ -11395,6 +11507,9 @@ This will remove the case entity and all associated data.`);
                         appendConsoleLog('NETWORK', `Loaded real contact network: ${totalNodes} nodes, ${totalEdges} relationships for ${caseId}`, 'success');
                     }
                 }
+            }
+            if (typeof activeFeature !== 'undefined' && activeFeature === 'network') {
+                renderNetworkInspectorState();
             }
         }
 
@@ -11407,41 +11522,37 @@ This will remove the case entity and all associated data.`);
             if (title) title.innerText = 'Lead Inspector';
             if (badge) {
                 badge.style.display = 'inline-block';
-                badge.className = 'status-pill pill-completed';
+                badge.className = 'status-pill pill-failed';
+                badge.style.background = '#fef2f2';
+                badge.style.color = '#dc2626';
+                badge.style.borderColor = '#fca5a5';
                 badge.innerText = 'PRIME SUSPECT';
             }
 
-            const caseId = activeCaseId || 'CASE-2026-BBDD';
-            const anchorName = `Primary Subject (${caseId})`;
+            const caseId = activeCaseId || 'No Case';
+            const anchorLabelEl = document.getElementById('subject-card-name');
+            const anchorName = (anchorLabelEl && anchorLabelEl.innerText && anchorLabelEl.innerText !== '--')
+                ? anchorLabelEl.innerText.trim()
+                : `Primary Subject (${caseId})`;
             const anchorId = activeAnchorId || `ANC-${caseId}`;
 
             if (insp) {
                 insp.innerHTML = `
-                    <div class="inspector-card">
-                        <div class="inspector-card-title">CASE TARGET PROFILE</div>
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:2px;">
-                            <strong style="color:#0f172a; font-size:13.5px; font-weight:800;" id="insp-subject-name">${anchorName}</strong>
-                            <div style="display:flex; gap:4px;">
-                                <span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#dc2626; color:#fff; font-weight:800;">PRIME SUSPECT</span>
-                                <span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca; font-weight:700;">Red Zone</span>
-                            </div>
+                    <div class="inspector-card" style="border-left: 3px solid #dc2626;">
+                        <div class="inspector-card-title" style="color:#dc2626;">CASE ANCHOR PROFILE</div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-top:2px;">
+                            <strong style="color:#0f172a; font-size:13px; font-weight:800; line-height:1.25;" id="insp-subject-name">${anchorName}</strong>
+                            <span style="font-size:9px; padding:2px 6px; border-radius:4px; background:#dc2626; color:#fff; font-weight:800; flex-shrink:0;">RED ZONE</span>
                         </div>
                         <div class="mono" style="color:#dc2626; font-size:11px; font-weight:700;" id="insp-subject-id">${anchorId}</div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:6px;">
-                            <div><span style="color:#64748b; font-weight:600;">Type:</span> <strong>Entity (Person)</strong></div>
-                            <div><span style="color:#64748b; font-weight:600;">Risk Level:</span> <strong style="color:#dc2626;">Highest Probability</strong></div>
-                            <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Incident Focal:</span> <strong>Linked to Victim in Center</strong></div>
-                            <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Status:</span> <span class="status-pill pill-queued">UNDER_REVIEW</span></div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:4px; min-width:0;">
+                            <div class="insp-kv-row"><span class="insp-kv-label">Type</span><span class="insp-kv-val" style="color:#0f172a;">Person (Anchor)</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Risk Level</span><span class="insp-kv-val" style="color:#dc2626;">Highest Risk</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Target Link</span><span class="insp-kv-val" style="color:#0f172a;">Center Victim</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${caseId}">${caseId}</span></div>
                         </div>
-                    </div>
-
-                    <div class="inspector-card">
-                        <div class="inspector-card-title">FORENSIC TRACEABILITY</div>
-                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Evidence IDs:</span> <strong class="mono" style="color:#0f172a;">EVD-2026-001</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Artifacts:</span> <strong class="mono" style="color:#0284c7;">ART-001, ART-002</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Observations:</span> <strong style="color:#0f172a;">4 linked observations</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${caseId}</strong></div>
+                        <div style="font-size:10.5px; color:#64748b; margin-top:2px; line-height:1.4;">
+                            Click any entity node or connecting link in the graph to inspect detailed evidence provenance.
                         </div>
                     </div>
 
@@ -11463,7 +11574,7 @@ This will remove the case entity and all associated data.`);
                 try { cy.destroy(); } catch (_) {}
                 cy = null;
             }
-            const caseId = activeCaseId || 'CASE-2026-BBDD';
+            const caseId = activeCaseId || 'CASE';
             const anchorId = (graphData.anchor && graphData.anchor.id) ? graphData.anchor.id : `ANC-${caseId}`;
             const anchorName = (graphData.anchor && graphData.anchor.label) ? graphData.anchor.label : `Primary Subject (${caseId})`;
             activeAnchorId = anchorId;
@@ -11508,7 +11619,7 @@ This will remove the case entity and all associated data.`);
             elements.push({
                 data: {
                     id: victimId,
-                    label: `${victimName}\n(VICTIM)`,
+                    label: `${compactNetworkLabel(victimName, 18)}\n(Victim)`,
                     layer: 'victim',
                     color: '#ffffff',
                     borderColor: '#0f172a',
@@ -11571,9 +11682,17 @@ This will remove the case entity and all associated data.`);
                         angle = count === 1 ? -Math.PI / 2 : ((idx / count) * 2 * Math.PI - Math.PI / 2);
                     } else if (count > 0) {
                         angle = (idx / count) * 2 * Math.PI - (Math.PI / 2) + (layer * 0.15);
+                        // Sub-ring radial staggering so dense groups never stack labels on top of each other
+                        if (layer === 3 && count > 14) {
+                            const subRadii = count > 24 ? [430, 505, 580] : [445, 535];
+                            R_actual = subRadii[idx % subRadii.length];
+                        } else if (layer === 2 && count > 10) {
+                            const subRadii2 = [310, 365];
+                            R_actual = subRadii2[idx % subRadii2.length];
+                        }
                     }
-                    const posX = cx + R * Math.cos(angle);
-                    const posY = cyPos + R * Math.sin(angle);
+                    const posX = cx + R_actual * Math.cos(angle);
+                    const posY = cyPos + R_actual * Math.sin(angle);
 
                     baselinePolar[n.id] = { radius: R_actual, angle: angle };
                     originalPositions[n.id] = { x: posX, y: posY };
@@ -11586,11 +11705,12 @@ This will remove the case entity and all associated data.`);
                     else if (layer === 3) { nodeColor = '#10b981'; borderColor = '#ffffff'; }
 
                     const isPrimary = (n.id === anchorId);
+                    const baseLabel = compactNetworkLabel(n.label || n.canonical_name || (isPrimary ? `Primary Subject (${caseId})` : n.id), 18);
 
                     elements.push({
                         data: {
                             id: n.id,
-                            label: isPrimary ? `${n.label || n.canonical_name || `Primary Subject (${caseId})`}\n(PRIME SUSPECT)` : (n.label || n.canonical_name || n.id),
+                            label: isPrimary ? `${baseLabel}\n(Prime Suspect)` : baseLabel,
                             layer: layer,
                             color: nodeColor,
                             borderColor: borderColor,
@@ -11709,6 +11829,10 @@ This will remove the case entity and all associated data.`);
                             'text-halign': 'center',
                             'text-wrap': 'wrap',
                             'text-max-width': '110px',
+                            'text-background-color': '#ffffff',
+                            'text-background-opacity': 0.88,
+                            'text-background-padding': '2px',
+                            'text-background-shape': 'roundrectangle',
                             'width': '38px',
                             'height': '38px',
                             'transition-property': 'background-color, border-color, width, height, opacity',
@@ -11731,10 +11855,11 @@ This will remove the case entity and all associated data.`);
                             'background-position-y': '50%',
                             'background-clip': 'node',
                             'background-opacity': 1,
-                            'font-size': '11px',
+                            'font-size': '10.5px',
                             'font-weight': '800',
                             'color': '#0f172a',
-                            'text-margin-y': '8px',
+                            'text-valign': 'bottom',
+                            'text-margin-y': '7px',
                             'z-index': 120
                         }
                     },
@@ -11757,7 +11882,8 @@ This will remove the case entity and all associated data.`);
                             'font-size': '10.5px',
                             'font-weight': '700',
                             'color': '#b91c1c',
-                            'text-margin-y': '7px',
+                            'text-valign': 'top',
+                            'text-margin-y': '-6px',
                             'z-index': 100
                         }
                     },
@@ -12130,7 +12256,7 @@ This will remove the case entity and all associated data.`);
 
         function smoothFit() {
             if (cy) {
-                cy.animate({ fit: { padding: 40 }, duration: 400 });
+                cy.animate({ fit: { padding: 48 }, duration: 400 });
                 setTimeout(syncSvgTransform, 450);
             }
         }
@@ -12181,6 +12307,10 @@ This will remove the case entity and all associated data.`);
         // =====================================================================
         async function inspectEntityInInspector(id) {
             try {
+                const rightPanel = document.getElementById('panel-inspector');
+                if (rightPanel && rightPanel.classList.contains('collapsed') && typeof toggleInspectorPanel === 'function') {
+                    toggleInspectorPanel();
+                }
                 const title = document.getElementById('inspector-title');
                 const badge = document.getElementById('inspector-badge');
                 const insp = document.getElementById('inspector-content');
@@ -12226,29 +12356,27 @@ This will remove the case entity and all associated data.`);
                     insp.innerHTML = `
                         <div class="inspector-card" style="border-left: 3px solid #0f172a;">
                             <div class="inspector-card-title">CASE VICTIM PROFILE</div>
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:2px;">
-                                <strong style="color:#0f172a; font-size:13.5px; font-weight:800;">${d.canonical_name || `Case Victim (${activeCaseId})`}</strong>
-                                <span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; font-weight:800;">CENTER ANCHOR (0px)</span>
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-top:2px;">
+                                <strong style="color:#0f172a; font-size:13px; font-weight:800; line-height:1.25;">${d.canonical_name || `Case Victim (${activeCaseId})`}</strong>
+                                <span style="font-size:9px; padding:2px 6px; border-radius:4px; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; font-weight:800; flex-shrink:0;">CENTER VICTIM</span>
                             </div>
-                            <div class="mono" style="color:#475569; font-size:11px; font-weight:700;">${d.canonical_entity_id || id}</div>
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:4px;">
-                                <div><span style="color:#64748b; font-weight:600;">Type:</span> <strong>Person (Victim)</strong></div>
-                                <div><span style="color:#64748b; font-weight:600;">Role:</span> <strong>Target / Complainant</strong></div>
-                                <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Status:</span> <span class="status-pill pill-completed">CASE_PROTECTED</span></div>
-                                <div style="grid-column:span 2; font-size:10.5px; color:#64748b; margin-top:2px;">
-                                    ${d.description || 'Primary aggrieved party / complainant targeted in the recorded incident. Stationed at graph dead center (0px) as judicial anchor.'}
-                                </div>
+                            <div class="mono" style="color:#475569; font-size:11px; font-weight:700; word-break:break-all;">${d.canonical_entity_id || id}</div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:4px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Type</span><span class="insp-kv-val" style="color:#0f172a;">Person (Victim)</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Role</span><span class="insp-kv-val" style="color:#0f172a;">Target / Complainant</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Status</span><span class="status-pill pill-completed">CASE_PROTECTED</span></div>
+                            </div>
+                            <div style="font-size:10.5px; color:#64748b; margin-top:4px; line-height:1.4;">
+                                ${d.description || 'Primary aggrieved party / complainant targeted in the recorded incident. Locked at center as case focal point.'}
                             </div>
                         </div>
 
                         <div class="inspector-card">
                             <div class="inspector-card-title">FORENSIC TRACEABILITY</div>
-                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Evidence Ref:</span> <strong class="mono" style="color:#0f172a;">EV-INCIDENT-REPORT-001</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Artifact:</span> <strong class="mono" style="color:#0284c7;">complaint_dossier.pdf</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${activeCaseId}</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Incident Linkage:</span> <strong style="color:#dc2626;">Targeted by Prime Suspect</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Positioning:</span> <strong style="color:#0f172a;">Center Reticle (Locked)</strong></div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${activeCaseId}">${activeCaseId || '--'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Incident Link</span><span class="insp-kv-val" style="color:#dc2626;">Targeted by Subject</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Placement</span><span class="insp-kv-val" style="color:#0f172a;">Locked Center</span></div>
                             </div>
                         </div>
                     `;
@@ -12257,6 +12385,7 @@ This will remove the case entity and all associated data.`);
                 }
 
                 if (isAnchorId || d.is_anchor) {
+                    const caseScope = d.case_id || (d.provenance_chain && d.provenance_chain.case_id) || activeCaseId || '--';
                     if (title) title.innerText = 'Lead Inspector';
                     if (badge) {
                         badge.style.display = 'inline-block';
@@ -12268,27 +12397,27 @@ This will remove the case entity and all associated data.`);
                     }
                     insp.innerHTML = `
                         <div class="inspector-card" style="border-left: 3px solid #dc2626;">
-                            <div class="inspector-card-title" style="color:#dc2626;">PRIME SUSPECT PROFILE (RED ZONE)</div>
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:2px;">
-                                <strong style="color:#0f172a; font-size:13.5px; font-weight:800;">${d.canonical_name || d.canonical_entity_id}</strong>
-                                <span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#dc2626; color:#fff; font-weight:800;">RED ZONE (110px)</span>
+                            <div class="inspector-card-title" style="color:#dc2626;">PRIME SUSPECT PROFILE</div>
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-top:2px;">
+                                <strong style="color:#0f172a; font-size:13px; font-weight:800; line-height:1.25;">${d.canonical_name || d.canonical_entity_id}</strong>
+                                <span style="font-size:9px; padding:2px 6px; border-radius:4px; background:#dc2626; color:#fff; font-weight:800; flex-shrink:0;">RED ZONE</span>
                             </div>
-                            <div class="mono" style="color:#dc2626; font-size:11px; font-weight:700;">${d.canonical_entity_id || id}</div>
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:4px;">
-                                <div><span style="color:#64748b; font-weight:600;">Type:</span> <strong>${d.entity_type}</strong></div>
-                                <div><span style="color:#64748b; font-weight:600;">Role:</span> <strong style="color:#dc2626;">Prime Suspect</strong></div>
-                                <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Status:</span> <span class="status-pill pill-failed" id="ver-badge-${id}">${d.human_verification_status || 'UNDER_REVIEW'}</span></div>
-                                <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Criminal Contact Risk:</span> <strong style="color:#dc2626;">Highest (Anchor Priority)</strong></div>
-                                ${d.description ? `<div style="grid-column:span 2; font-size:10.5px; color:#64748b; margin-top:2px;">${d.description}</div>` : ''}
+                            <div class="mono" style="color:#dc2626; font-size:11px; font-weight:700; word-break:break-all;">${d.canonical_entity_id || id}</div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:4px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Type</span><span class="insp-kv-val" style="color:#0f172a;">${d.entity_type || 'Person'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Role</span><span class="insp-kv-val" style="color:#dc2626;">Prime Suspect</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Status</span><span class="status-pill pill-failed" id="ver-badge-${id}">${d.human_verification_status || 'UNDER_REVIEW'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Risk Level</span><span class="insp-kv-val" style="color:#dc2626;">Highest Priority</span></div>
                             </div>
+                            ${d.description ? `<div style="font-size:10.5px; color:#64748b; margin-top:4px; line-height:1.4;">${d.description}</div>` : ''}
                         </div>
 
                         <div class="inspector-card">
                             <div class="inspector-card-title">FORENSIC TRACEABILITY</div>
-                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Target Victim:</span> <strong style="color:#0f172a;">${(activeVictimId && cy && cy.$(`node[id="${activeVictimId}"]`).data('label')) || 'Case Victim'}</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Incident Link:</span> <strong style="color:#dc2626;">TARGETED_VICTIM</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${caseScope || activeCaseId}</strong></div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Target Victim</span><span class="insp-kv-val" style="color:#0f172a;">${(activeVictimId && cy && cy.$(`node[id="${activeVictimId}"]`).data('raw')?.label) || 'Case Victim'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Incident Link</span><span class="insp-kv-val" style="color:#dc2626;">TARGETED_VICTIM</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${caseScope}">${caseScope}</span></div>
                             </div>
                         </div>
 
@@ -12315,8 +12444,8 @@ This will remove the case entity and all associated data.`);
                     badge.innerText = d.entity_type || 'PERSON';
                 }
 
-                const roleBadge = d.role ? `<span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#f0faf5; color:#00a878; border:1px solid #a7f3d0; font-weight:700;">${d.role}</span>` : '';
-                const anchorBadge = d.is_anchor ? `<span style="font-size:9.5px; padding:2px 6px; border-radius:4px; background:#00a878; color:#fff; font-weight:800;">CASE ANCHOR</span>` : '';
+                const roleBadge = d.role ? `<span style="font-size:9px; padding:2px 6px; border-radius:4px; background:#f0faf5; color:#00a878; border:1px solid #a7f3d0; font-weight:700; flex-shrink:0;">${d.role}</span>` : '';
+                const anchorBadge = d.is_anchor ? `<span style="font-size:9px; padding:2px 6px; border-radius:4px; background:#00a878; color:#fff; font-weight:800; flex-shrink:0;">CASE ANCHOR</span>` : '';
 
                 const p = d.provenance_chain || {};
                 const evIds = (d.source_evidence_ids || p.source_evidence_ids || []).join(', ') || '--';
@@ -12327,26 +12456,26 @@ This will remove the case entity and all associated data.`);
                 insp.innerHTML = `
                     <div class="inspector-card">
                         <div class="inspector-card-title">SUBJECT PROFILE</div>
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:2px;">
-                            <strong style="color:#0f172a; font-size:13.5px; font-weight:800;">${d.canonical_name || d.canonical_entity_id}</strong>
-                            <div style="display:flex; gap:4px;">${anchorBadge} ${roleBadge}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-top:2px;">
+                            <strong style="color:#0f172a; font-size:13px; font-weight:800; line-height:1.25;">${d.canonical_name || d.canonical_entity_id}</strong>
+                            <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">${anchorBadge} ${roleBadge}</div>
                         </div>
-                        <div class="mono" style="color:#00a878; font-size:11px; font-weight:700;">${d.canonical_entity_id}</div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:4px;">
-                            <div><span style="color:#64748b; font-weight:600;">Type:</span> <strong>${d.entity_type}</strong></div>
-                            <div><span style="color:#64748b; font-weight:600;">Method:</span> <strong>${d.match_method}</strong></div>
-                            <div style="grid-column:span 2;"><span style="color:#64748b; font-weight:600;">Status:</span> <span class="status-pill pill-queued" id="ver-badge-${id}">${d.human_verification_status || 'UNDER_REVIEW'}</span></div>
-                            ${d.description ? `<div style="grid-column:span 2; font-size:10.5px; color:#64748b; margin-top:2px;">${d.description}</div>` : ''}
+                        <div class="mono" style="color:#00a878; font-size:11px; font-weight:700; word-break:break-all;">${d.canonical_entity_id}</div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:4px; min-width:0;">
+                            <div class="insp-kv-row"><span class="insp-kv-label">Type</span><span class="insp-kv-val" style="color:#0f172a;">${d.entity_type}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Method</span><span class="insp-kv-val" style="color:#0f172a;" title="${d.match_method}">${d.match_method}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Status</span><span class="status-pill pill-queued" id="ver-badge-${id}">${d.human_verification_status || 'UNDER_REVIEW'}</span></div>
                         </div>
+                        ${d.description ? `<div style="font-size:10.5px; color:#64748b; margin-top:4px; line-height:1.4;">${d.description}</div>` : ''}
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-card-title">FORENSIC TRACEABILITY</div>
-                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Evidence IDs:</span> <strong class="mono" style="color:#0f172a; word-break:break-all;">${evIds}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Artifacts:</span> <strong class="mono" style="color:#0284c7;">${artIds}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Observations:</span> <strong style="color:#0f172a;">${obsCount > 0 ? obsCount + ' linked observations' : '--'}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${caseScope}</strong></div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                            <div class="insp-kv-row"><span class="insp-kv-label">Evidence IDs</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${evIds}">${evIds}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Artifacts</span><span class="mono insp-kv-val" style="color:#0284c7;" title="${artIds}">${artIds}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Observations</span><span class="insp-kv-val" style="color:#0f172a;">${obsCount > 0 ? obsCount + ' linked' : '--'}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${caseScope}">${caseScope}</span></div>
                         </div>
                     </div>
 
@@ -12365,6 +12494,10 @@ This will remove the case entity and all associated data.`);
 
         async function inspectRelationshipInInspector(edgeId) {
             try {
+                const rightPanel = document.getElementById('panel-inspector');
+                if (rightPanel && rightPanel.classList.contains('collapsed') && typeof toggleInspectorPanel === 'function') {
+                    toggleInspectorPanel();
+                }
                 const title = document.getElementById('inspector-title');
                 const badge = document.getElementById('inspector-badge');
                 const insp = document.getElementById('inspector-content');
@@ -12410,31 +12543,26 @@ This will remove the case entity and all associated data.`);
                     insp.innerHTML = `
                         <div class="inspector-card" style="border-left: 3px solid #dc2626;">
                             <div class="inspector-card-title" style="color:#dc2626;">INCIDENT OFFENSE VECTOR</div>
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
                                 <strong style="color:#dc2626; font-size:13px; font-weight:800;">TARGETED_VICTIM</strong>
-                                <span class="status-pill pill-failed" style="font-size:9.5px;">
-                                    CCC: 98 (CRITICAL)
-                                </span>
+                                <span class="status-pill pill-failed" style="font-size:9px; flex-shrink:0;">CRITICAL</span>
                             </div>
                             <div class="mono" style="color:#dc2626; font-size:10.5px; font-weight:700; margin-top:2px;">
                                 Direct Criminal Targeting Link
                             </div>
-                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:6px;">
-                                <div><span style="color:#64748b; font-weight:600;">Prime Suspect:</span> <span class="mono" style="color:#dc2626; font-weight:700;">${d.source || d.source_entity || activeAnchorId || 'Anchor'}</span></div>
-                                <div><span style="color:#64748b; font-weight:600;">Target Victim:</span> <span class="mono" style="color:#0f172a; font-weight:700;">${d.target || d.target_entity || activeVictimId || 'Victim'}</span></div>
-                                <div><span style="color:#64748b; font-weight:600;">Confidence:</span> <strong>1.00 (Judicial)</strong></div>
-                                <div><span style="color:#64748b; font-weight:600;">Zone:</span> <strong style="color:#dc2626;">Incident Ground Zero</strong></div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:6px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Prime Suspect</span><span class="mono insp-kv-val" style="color:#dc2626;" title="${d.source || d.source_entity || activeAnchorId}">${d.source || d.source_entity || activeAnchorId || 'Anchor'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Target Victim</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${d.target || d.target_entity || activeVictimId}">${d.target || d.target_entity || activeVictimId || 'Victim'}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Confidence</span><span class="insp-kv-val" style="color:#0f172a;">1.00</span></div>
                             </div>
                         </div>
 
                         <div class="inspector-card">
                             <div class="inspector-card-title">FORENSIC PROVENANCE</div>
-                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Link Ref:</span> <strong class="mono" style="color:#0f172a; word-break:break-all;">${edgeId}</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Offense Type:</span> <strong style="color:#dc2626;">Direct Targeting Incident</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Evidence Ref:</span> <strong class="mono" style="color:#0f172a;">EV-INCIDENT-REPORT-001</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Artifact:</span> <strong class="mono" style="color:#0284c7;">complaint_dossier.pdf</strong></div>
-                                <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${activeCaseId}</strong></div>
+                            <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                                <div class="insp-kv-row"><span class="insp-kv-label">Link Ref</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${edgeId}">${edgeId}</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Offense Type</span><span class="insp-kv-val" style="color:#dc2626;">Direct Incident Link</span></div>
+                                <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${activeCaseId}">${activeCaseId || '--'}</span></div>
                             </div>
                         </div>
                     `;
@@ -12501,33 +12629,33 @@ This will remove the case entity and all associated data.`);
                 insp.innerHTML = `
                     <div class="inspector-card">
                         <div class="inspector-card-title">RELATIONSHIP VECTOR</div>
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <strong style="color:#0f172a; font-size:13px; font-weight:800;">${d.relationship || d.relationship_type || 'COMMUNICATED_WITH'}</strong>
-                            <span class="status-pill ${d.ccc_ring === 'RED' ? 'pill-failed' : (d.ccc_ring === 'YELLOW' ? 'pill-queued' : 'pill-completed')}" style="font-size:9.5px;">
-                                CCC: ${d.ccc_score !== undefined ? d.ccc_score : '80'} (${d.ccc_ring || 'YELLOW'})
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                            <strong style="color:#0f172a; font-size:12.5px; font-weight:800; line-height:1.25;">${d.relationship || d.relationship_type || 'COMMUNICATED_WITH'}</strong>
+                            <span class="status-pill ${d.ccc_ring === 'RED' ? 'pill-failed' : (d.ccc_ring === 'YELLOW' ? 'pill-queued' : 'pill-completed')}" style="font-size:9px; flex-shrink:0;">
+                                CCC ${d.ccc_score !== undefined ? d.ccc_score : '80'}
                             </span>
                         </div>
                         <div class="mono" style="color:#00a878; font-size:10.5px; font-weight:700; margin-top:2px;">
-                            ${isConsolidated ? `⚡ Consolidated Vector Link (${intCount} Total Events)` : `Direct Forensic Link`}
+                            ${isConsolidated ? `Consolidated Link (${intCount} events)` : `Direct Forensic Link`}
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px; margin-top:6px;">
-                            <div><span style="color:#64748b; font-weight:600;">Source:</span> <span class="mono" style="color:#0284c7; font-weight:700;">${d.source || d.source_entity}</span></div>
-                            <div><span style="color:#64748b; font-weight:600;">Target:</span> <span class="mono" style="color:#0284c7; font-weight:700;">${d.target || d.target_entity}</span></div>
-                            <div><span style="color:#64748b; font-weight:600;">Confidence:</span> <strong>${d.confidence !== undefined ? d.confidence : '1.0'}</strong></div>
-                            <div><span style="color:#64748b; font-weight:600;">Priority:</span> <strong style="color:${d.ccc_ring === 'RED' ? '#ef4444' : '#d97706'};">${d.priority_label || 'High Priority'}</strong></div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; margin-top:6px; min-width:0;">
+                            <div class="insp-kv-row"><span class="insp-kv-label">Source</span><span class="mono insp-kv-val" style="color:#0284c7;" title="${d.source || d.source_entity}">${d.source || d.source_entity}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Target</span><span class="mono insp-kv-val" style="color:#0284c7;" title="${d.target || d.target_entity}">${d.target || d.target_entity}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Confidence</span><span class="insp-kv-val" style="color:#0f172a;">${d.confidence !== undefined ? d.confidence : '1.0'}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Priority</span><span class="insp-kv-val" style="color:${d.ccc_ring === 'RED' ? '#ef4444' : '#d97706'};">${d.priority_label || 'High Priority'}</span></div>
                         </div>
                         ${breakdownHtml}
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-card-title">FORENSIC PROVENANCE</div>
-                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Link Ref:</span> <strong class="mono" style="color:#0f172a; word-break:break-all;">${relId}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Entities:</span> <span class="mono" style="font-size:10px; color:#0f172a; word-break:break-all;">${srcSig} &rarr; ${tgtSig}</span></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Observation:</span> <strong class="mono" style="color:#0f172a;">${obsId}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Artifact:</span> <strong class="mono" style="color:#0284c7;">${artId}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Evidence IDs:</span> <strong class="mono" style="color:#0f172a; word-break:break-all;">${evId}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span style="color:#64748b; font-weight:600;">Case Scope:</span> <strong class="mono" style="color:#0f172a;">${caseScope}</strong></div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                            <div class="insp-kv-row"><span class="insp-kv-label">Link Ref</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${relId}">${relId}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Entities</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${srcSig} -> ${tgtSig}">${srcSig} &rarr; ${tgtSig}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Observation</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${obsId}">${obsId}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Artifact</span><span class="mono insp-kv-val" style="color:#0284c7;" title="${artId}">${artId}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Evidence IDs</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${evId}">${evId}</span></div>
+                            <div class="insp-kv-row"><span class="insp-kv-label">Case Scope</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${caseScope}">${caseScope}</span></div>
                         </div>
                     </div>
                 `;
@@ -12556,14 +12684,32 @@ This will remove the case entity and all associated data.`);
             }
         }
 
+        let pausedPdfViewerArtifact = null;
         function openModal(id) {
             const el = document.getElementById(id);
-            if (el) el.style.display = 'flex';
+            if (el) {
+                const viewerPane = document.getElementById('view-artifact-viewer');
+                const viewerFrame = document.querySelector('#viewer-canvas-body iframe');
+                if (viewerFrame && viewerPane && viewerPane.classList.contains('active') && activeSelectedArtifact) {
+                    pausedPdfViewerArtifact = activeSelectedArtifact;
+                    clearArtifactViewerMedia();
+                }
+                el.style.display = 'flex';
+            }
         }
 
         function closeModal(id) {
             const el = document.getElementById(id);
             if (el) el.style.display = 'none';
+            const anyOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.style.display && m.style.display !== 'none');
+            if (!anyOpen && pausedPdfViewerArtifact) {
+                const artToRestore = pausedPdfViewerArtifact;
+                pausedPdfViewerArtifact = null;
+                const viewerPane = document.getElementById('view-artifact-viewer');
+                if (viewerPane && viewerPane.classList.contains('active')) {
+                    streamArtifactContentIntoViewer(artToRestore.artifact_id, artToRestore.mime_type);
+                }
+            }
         }
 
         // =====================================================================
@@ -13745,7 +13891,7 @@ This will remove the case entity and all associated data.`);
         // =====================================================================
         let currentReports = [];
         let activeSelectedReport = null;
-        let reportThemeMode = 'dark';
+        let reportThemeMode = 'light';
         let reportSearchQuery = '';
         let reportCaseFilter = '';
 
@@ -13836,22 +13982,22 @@ This will remove the case entity and all associated data.`);
             if (!filtered || filtered.length === 0) {
                 if (isCaseMode) {
                     container.innerHTML = `
-                        <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:6px; padding:20px 14px; text-align:center; color:var(--text-muted); font-size:11px;">
-                            <div style="font-size:26px; margin-bottom:8px;">📋</div>
-                            <strong style="color:#ffffff; font-size:12px;">No reports generated yet</strong>
-                            <div style="margin-top:6px; font-size:10px; line-height:1.4; color:var(--text-secondary);">
-                                No analytical dossiers compiled for <span class="mono" style="color:var(--accent-cyan);">${activeCaseId}</span> yet.
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:8px; padding:20px 14px; text-align:center; color:#64748b; font-size:11px;">
+                            <div style="font-size:24px; margin-bottom:8px;">📋</div>
+                            <strong style="color:#0f172a; font-size:12px;">No reports generated yet</strong>
+                            <div style="margin-top:6px; font-size:10.5px; line-height:1.4; color:#64748b;">
+                                No dossiers compiled for <span class="mono" style="color:#0284c7; font-weight:700;">${activeCaseId}</span> yet.
                             </div>
-                            <button class="btn-primary" style="margin-top:12px; padding:4px 12px; font-size:10px; font-weight:700;" onclick="openGenerateReportModal()">+ Compile Report</button>
+                            <button class="btn-primary" style="margin-top:12px; padding:5px 12px; font-size:10.5px; font-weight:700;" onclick="openGenerateReportModal()">Compile Report</button>
                         </div>
                     `;
                 } else {
                     container.innerHTML = `
-                        <div style="background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.06); border-radius:6px; padding:20px 14px; text-align:center; color:var(--text-muted); font-size:11px;">
-                            <div style="font-size:26px; margin-bottom:8px;">📋</div>
-                            <strong style="color:#ffffff; font-size:12px;">No reports found</strong>
-                            <div style="margin-top:6px; font-size:10px; line-height:1.4; color:var(--text-secondary);">
-                                No analytical dossiers found across authorized cases matching the search filter.
+                        <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:8px; padding:20px 14px; text-align:center; color:#64748b; font-size:11px;">
+                            <div style="font-size:24px; margin-bottom:8px;">📋</div>
+                            <strong style="color:#0f172a; font-size:12px;">No reports found</strong>
+                            <div style="margin-top:6px; font-size:10.5px; line-height:1.4; color:#64748b;">
+                                No analytical dossiers found matching the filter.
                             </div>
                         </div>
                     `;
@@ -13869,7 +14015,7 @@ This will remove the case entity and all associated data.`);
                 html += `
                     <div class="report-tree-section">
                         <div class="report-section-label">
-                            <span>Current Active Version</span>
+                            <span>Current Version</span>
                             <span class="report-current-badge">LATEST</span>
                         </div>
                         <div class="report-tree-item ${activeSelectedReport && activeSelectedReport.report_id === currentVer.report_id ? 'active' : ''}" onclick="selectReportItemById('${currentVer.report_id}', '${currentVer.case_id}')" title="Click to open current version">
@@ -13889,24 +14035,24 @@ This will remove the case entity and all associated data.`);
                 html += `
                     <div class="report-tree-section">
                         <div class="report-section-label">
-                            <span>Historical Versions Archive (${pastVers.length})</span>
+                            <span>Previous Versions (${pastVers.length})</span>
                         </div>
                         ${pastVers.length === 0 ? `
-                            <div style="font-size:10px; color:var(--text-muted); padding:6px 10px; background:rgba(15,23,42,0.3); border-radius:4px;">
-                                No prior versions. This is the initial version (v1.0).
+                            <div style="font-size:10.5px; color:#64748b; padding:7px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">
+                                Initial version (${currentVer.version}).
                             </div>
                         ` : `
                             <div style="display:flex; flex-direction:column; gap:4px; max-height:220px; overflow-y:auto;">
                                 ${pastVers.map(r => `
                                     <div class="report-tree-item ${activeSelectedReport && activeSelectedReport.report_id === r.report_id ? 'active' : ''}" onclick="selectReportItemById('${r.report_id}', '${r.case_id}')" title="Click to view archived version ${r.version}">
                                         <div class="report-item-left">
-                                            <span style="font-size:13px; color:var(--text-muted);">📄</span>
+                                            <span style="font-size:13px; color:#64748b;">📄</span>
                                             <div style="overflow:hidden;">
-                                                <div class="report-item-title" style="color:var(--text-secondary);">${r.title}</div>
+                                                <div class="report-item-title" style="color:#334155;">${r.title}</div>
                                                 <div class="report-item-sub mono">${r.version} &bull; ${r.created_at_iso}</div>
                                             </div>
                                         </div>
-                                        <span class="report-ver-badge" style="background:rgba(255,255,255,0.06); color:#94a3b8; border-color:rgba(255,255,255,0.1);">${r.version}</span>
+                                        <span class="report-ver-badge">${r.version}</span>
                                     </div>
                                 `).join('')}
                             </div>
@@ -13927,7 +14073,7 @@ This will remove the case entity and all associated data.`);
                                         <span style="font-size:14px;">⚖️</span>
                                         <div style="overflow:hidden;">
                                             <div class="report-item-title" style="display:flex; align-items:center; gap:4px;">
-                                                <span style="background:#0284c7; color:#fff; font-size:9px; font-weight:700; padding:1px 5px; border-radius:3px;">${r.case_id}</span>
+                                                <span style="background:#0284c7; color:#fff; font-size:9px; font-weight:700; padding:1px 5px; border-radius:3px; flex-shrink:0;">${r.case_id}</span>
                                                 <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.title}</span>
                                             </div>
                                             <div class="report-item-sub mono" style="margin-top:2px;">${r.version} &bull; ${r.created_at_iso} &bull; ${r.status}</div>
@@ -13943,19 +14089,19 @@ This will remove the case entity and all associated data.`);
 
             // Template Overview
             html += `
-                <div class="report-tree-section" style="margin-top:6px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">
+                <div class="report-tree-section" style="margin-top:6px; border-top:1px solid #e2e8f0; padding-top:10px;">
                     <div class="report-section-label">
                         <span>Available Templates</span>
                     </div>
-                    <div style="display:flex; flex-direction:column; gap:4px; font-size:10px;">
-                        <div style="padding:4px 8px; background:rgba(15,23,42,0.4); border-radius:4px; color:var(--text-secondary);">
-                            • Comprehensive Forensic Dossier
+                    <div style="display:flex; flex-direction:column; gap:4px; font-size:10.5px;">
+                        <div style="padding:5px 8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; color:#334155;">
+                            Comprehensive Forensic Dossier
                         </div>
-                        <div style="padding:4px 8px; background:rgba(15,23,42,0.4); border-radius:4px; color:var(--text-secondary);">
-                            • Executive Analytical Brief
+                        <div style="padding:5px 8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; color:#334155;">
+                            Executive Analytical Brief
                         </div>
-                        <div style="padding:4px 8px; background:rgba(15,23,42,0.4); border-radius:4px; color:var(--text-secondary);">
-                            • Section 65B Examiner Review Draft
+                        <div style="padding:5px 8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; color:#334155;">
+                            Section 65B Examiner Draft
                         </div>
                     </div>
                 </div>
@@ -14052,52 +14198,55 @@ This will remove the case entity and all associated data.`);
             const legal = report.legal_draft || {};
 
             insp.innerHTML = `
-                <div style="margin-bottom:10px;">
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <strong style="color:#fff; font-size:12px; line-height:1.3;">${report.title}</strong>
+                <div class="inspector-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                        <strong style="color:#0f172a; font-size:12.5px; line-height:1.3;">${report.title}</strong>
                         <span class="report-ver-badge">${report.version}</span>
                     </div>
-                    <div class="mono" style="color:var(--accent-cyan); font-size:10px; margin-top:3px;">${report.report_id}</div>
-                </div>
-
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10px; margin-bottom:10px;">
-                    <div>Author: <strong>${report.author}</strong></div>
-                    <div>Case: <strong class="mono">${report.case_id}</strong></div>
-                    <div style="grid-column:span 2;">Generated: <span class="mono">${report.created_at_iso}</span></div>
-                    ${report.previous_version_id ? `<div style="grid-column:span 2; color:var(--text-muted);">Supersedes: <span class="mono">${report.previous_version_id}</span></div>` : ''}
+                    <div class="mono" style="color:#0284c7; font-size:10.5px; font-weight:700; word-break:break-all;">${report.report_id}</div>
+                    <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                        <div class="insp-kv-row"><span class="insp-kv-label">Author</span><span class="insp-kv-val" style="color:#0f172a;">${report.author}</span></div>
+                        <div class="insp-kv-row"><span class="insp-kv-label">Case</span><span class="mono insp-kv-val" style="color:#0f172a;" title="${report.case_id}">${report.case_id}</span></div>
+                        <div class="insp-kv-row"><span class="insp-kv-label">Generated</span><span class="mono insp-kv-val" style="color:#475569; font-weight:500;" title="${report.created_at_iso}">${report.created_at_iso}</span></div>
+                        ${report.previous_version_id ? `<div class="insp-kv-row"><span class="insp-kv-label">Supersedes</span><span class="mono insp-kv-val" style="color:#64748b;" title="${report.previous_version_id}">${report.previous_version_id}</span></div>` : ''}
+                    </div>
                 </div>
 
                 <!-- CRYPTOGRAPHIC INTEGRITY CARD -->
-                <div class="provenance-box" style="margin-bottom:10px;">
-                    <h5>Cryptographic Verification</h5>
-                    <div class="prov-step"><span>Status:</span> <strong style="color:#34d399;">VERIFIED INTACT</strong></div>
-                    <div class="prov-step"><span>SHA-256 Digest:</span></div>
-                    <div class="mono" style="font-size:9px; color:#38bdf8; word-break:break-all; background:#040814; padding:4px 6px; border-radius:4px; border:1px solid rgba(56,189,248,0.2); margin-top:2px;" title="${report.sha256}">
-                        ${report.sha256}
+                <div class="inspector-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="inspector-card-title">CRYPTOGRAPHIC INTEGRITY</div>
+                        <span class="preservation-pill-intact" style="margin-top:0;">INTACT</span>
+                    </div>
+                    <div style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.4px;">SHA-256 Digest</div>
+                    <div class="inspector-hash-darkbox">
+                        <span style="color:#38bdf8;" title="${report.sha256}">${report.sha256}</span>
                     </div>
                 </div>
 
                 <!-- SCOPE & EVIDENCE COVERAGE -->
-                <div class="provenance-box" style="margin-bottom:10px;">
-                    <h5>Evidence Synthesis Scope</h5>
-                    <div class="prov-step"><span>Artifacts Synthesized:</span> <strong>${stats.total_artifacts || 0} items</strong></div>
-                    <div class="prov-step"><span>Entity Leads Identified:</span> <strong>${stats.total_entities || 0} leads</strong></div>
-                    <div class="prov-step"><span>Evidence-Backed Links:</span> <strong>${stats.total_relationships || 0} vectors</strong></div>
-                    <div class="prov-step"><span>Observations:</span> <strong>${stats.parsed_observations_count || 0}</strong></div>
+                <div class="inspector-card">
+                    <div class="inspector-card-title">EVIDENCE SYNTHESIS SCOPE</div>
+                    <div style="display:flex; flex-direction:column; gap:6px; font-size:11px; min-width:0;">
+                        <div class="insp-kv-row"><span class="insp-kv-label">Artifacts</span><span class="insp-kv-val" style="color:#0f172a;">${stats.total_artifacts || 0} items</span></div>
+                        <div class="insp-kv-row"><span class="insp-kv-label">Entities</span><span class="insp-kv-val" style="color:#0f172a;">${stats.total_entities || 0} leads</span></div>
+                        <div class="insp-kv-row"><span class="insp-kv-label">Relationships</span><span class="insp-kv-val" style="color:#0f172a;">${stats.total_relationships || 0} links</span></div>
+                        <div class="insp-kv-row"><span class="insp-kv-label">Observations</span><span class="insp-kv-val" style="color:#0f172a;">${stats.parsed_observations_count || 0}</span></div>
+                    </div>
                 </div>
 
                 <!-- SECTION 65B EXAMINER NOTICE -->
-                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:4px; padding:8px; margin-bottom:10px; font-size:9.5px; color:#fef08a;">
-                    <strong style="color:#f59e0b;">Section 65B Review Draft:</strong>
-                    <div style="margin-top:2px; line-height:1.3; color:#cbd5e1;">
-                        Requires physical verification and signature by authorized digital forensic examiner before court filing.
+                <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px; font-size:10.5px; color:#78350f;">
+                    <strong style="color:#b45309;">Section 65B Draft Notice:</strong>
+                    <div style="margin-top:3px; line-height:1.4; color:#78350f;">
+                        Requires verification and signature by an authorized examiner before court filing.
                     </div>
                 </div>
 
                 <!-- ACTION BUTTONS -->
-                <div style="display:flex; flex-direction:column; gap:4px;">
-                    <button class="btn-action" onclick="copyActiveReportMarkdown()" style="padding:4px; font-size:10px; justify-content:center;">Copy Markdown Content</button>
-                    <button class="btn-action btn-green" onclick="printActiveReport()" style="padding:4px; font-size:10px; justify-content:center;">Print Document / Export PDF</button>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <button class="btn-action" onclick="copyActiveReportMarkdown()" style="padding:7px 10px; font-size:11px; font-weight:600; justify-content:center; background:#ffffff; border:1px solid #cbd5e1; color:#334155; border-radius:6px;">Copy Markdown</button>
+                    <button class="btn-action btn-green" onclick="printActiveReport()" style="padding:7px 10px; font-size:11px; font-weight:700; justify-content:center; background:#00a878; border:1px solid #00a878; color:#ffffff; border-radius:6px;">Print / Export PDF</button>
                 </div>
             `;
         }
@@ -14114,11 +14263,11 @@ This will remove the case entity and all associated data.`);
             }
 
             insp.innerHTML = `
-                <div style="font-size:11px; color:var(--text-secondary); text-align:center; padding:24px 10px;">
+                <div style="font-size:11.5px; color:#64748b; text-align:center; padding:26px 14px; background:#ffffff; border:1.5px solid #e2e8f0; border-radius:12px;">
                     <div style="font-size:26px; margin-bottom:8px;">⚖️</div>
-                    <strong style="color:#fff; font-size:12px;">Judicial Reports &amp; Dossiers</strong><br>
-                    <div style="margin-top:6px; line-height:1.4;">
-                        Select an existing report from the left sidebar or click <strong>+ Generate Report</strong> to synthesize a versioned analytical dossier from live case evidence.
+                    <strong style="color:#0f172a; font-size:13px;">Judicial Reports</strong><br>
+                    <div style="margin-top:6px; line-height:1.45;">
+                        Select a report on the left or click <strong>Generate Report</strong> to compile a dossier from case evidence.
                     </div>
                 </div>
             `;

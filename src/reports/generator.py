@@ -6,6 +6,7 @@ Zero hardcoding — strictly compiles live case state.
 """
 
 import hashlib
+import html
 import time
 import uuid
 from datetime import datetime, timezone
@@ -30,7 +31,9 @@ class ReportGenerator:
         version_str: str,
         version_number: int,
         previous_version_id: Optional[str],
-        author: str
+        author: str,
+        locations_data: Optional[Dict[str, Any]] = None,
+        observations_summary: Optional[Dict[str, Any]] = None,
     ) -> ReportDetail:
         now_ts = time.time()
         now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -118,6 +121,29 @@ class ReportGenerator:
                 "is_consolidated": e.get("is_consolidated", False)
             })
 
+        # 3b. Victim, Anchor, Locations & Observation Signals
+        anchor_info = graph_data.get("anchor") if isinstance(graph_data, dict) else None
+        victim_info = graph_data.get("victim") if isinstance(graph_data, dict) else None
+        anchor_name = (
+            (anchor_info.get("label") or anchor_info.get("id")) if isinstance(anchor_info, dict) else None
+        ) or (
+            getattr(getattr(case, "anchor", None), "canonical_name", None)
+        ) or f"Primary Subject ({case_id})"
+        victim_name = (
+            (victim_info.get("label") or victim_info.get("id")) if isinstance(victim_info, dict) else None
+        ) or f"Case Victim ({case_id})"
+
+        loc_payload = locations_data or {}
+        location_items = loc_payload.get("locations") or []
+        route_items = loc_payload.get("routes") or []
+        total_locations = int(loc_payload.get("total_locations", len(location_items)) or len(location_items))
+        active_routes = int(loc_payload.get("active_routes", len(route_items)) or len(route_items))
+        obs_breakdown = (observations_summary or {}).get("breakdown", {})
+
+        # Prioritize Anchor -> Layer 1 -> Layer 2 -> Layer 3 leads cleanly
+        leads_sample.sort(key=lambda item: (0 if item.get("is_anchor") else 1, int(item.get("layer", 3))))
+        relationships_sample.sort(key=lambda item: (-int(item.get("ccc_score", 0) or 0), -int(item.get("interaction_count", 1) or 1)))
+
         # Stats dictionary
         stats = {
             "total_artifacts": total_artifacts,
@@ -127,7 +153,12 @@ class ReportGenerator:
             "total_entities": total_entities,
             "total_relationships": total_relationships,
             "parsed_observations_count": parsed_observations_count,
-            "anchor_id": graph_data.get("anchor", {}).get("id") if graph_data.get("anchor") else None
+            "observation_breakdown": obs_breakdown,
+            "total_locations": total_locations,
+            "active_routes": active_routes,
+            "anchor_id": anchor_info.get("id") if isinstance(anchor_info, dict) else None,
+            "anchor_name": anchor_name,
+            "victim_name": victim_name,
         }
 
         source_scope = {
@@ -138,16 +169,24 @@ class ReportGenerator:
             "case_status": case_status
         }
 
+        template_focus = {
+            ReportTemplateType.COMPREHENSIVE_DOSSIER: "Full multi-source forensic synthesis covering artifacts, canonical entity leads, contact networks, and GPS movement traces.",
+            ReportTemplateType.EXECUTIVE_BRIEF: "Executive intelligence brief summarizing key suspects, high-risk connections, and spatial movements.",
+            ReportTemplateType.SECTION_65B_DRAFT: "Statutory electronic evidence verification and hash-integrity ledger prepared for examiner sign-off.",
+            ReportTemplateType.NETWORK_LINKAGE: "Graph-centric relationship & Cross-Case Corroboration (CCC) analysis centered on the case subject.",
+        }.get(request.template_type, "Forensic analytical dossier compiled from live case evidence.")
+
         summary_text = (
             f"Analytical report for {case_name} ({case_id}) compiled on {now_iso}. "
-            f"Encompasses {total_artifacts} evidentiary artifacts, {total_entities} canonical entity leads, "
-            f"and {total_relationships} evidence-backed interaction links."
+            f"Encompasses {total_artifacts} evidentiary artifacts, {parsed_observations_count} parsed observations, "
+            f"{total_entities} canonical entity leads, {total_relationships} interaction links, and "
+            f"{total_locations} geolocation waypoints ({active_routes} travel routes)."
         )
 
-        # 4. Generate Section 65B Draft
+        # 4. Generate Section 65B / BSA Section 63 Draft
         legal_draft = {
-            "draft_title": "Section 65B Certificate Draft / Examiner Review",
-            "statutory_reference": "Section 65B Indian Evidence Act / FRE 902 Electronic Evidence Rules",
+            "draft_title": "Section 65B / BSA Sec 63 Certificate Draft — Examiner Review",
+            "statutory_reference": "Section 63 Bharatiya Sakshya Adhiniyam (BSA), 2023 / Section 65B Indian Evidence Act",
             "certification_status": "DRAFT_PENDING_HUMAN_SIGNATURE",
             "examiner_disclaimer": "This document is a system-generated analytical draft. It does not constitute completed certification, judicial approval, or an examiner oath. An authorized human forensic examiner must review, complete, and execute this certificate prior to judicial presentation.",
             "target_case_id": case_id,
@@ -171,6 +210,9 @@ class ReportGenerator:
             leads=leads_sample,
             relationships=relationships_sample,
             artifacts=artifacts_sample,
+            locations=location_items,
+            routes=route_items,
+            template_focus=template_focus,
             legal_draft=legal_draft
         )
 
@@ -193,6 +235,9 @@ class ReportGenerator:
             leads=leads_sample,
             relationships=relationships_sample,
             artifacts=artifacts_sample,
+            locations=location_items,
+            routes=route_items,
+            template_focus=template_focus,
             legal_draft=legal_draft
         )
 
@@ -233,28 +278,43 @@ class ReportGenerator:
         leads: List[Dict[str, Any]],
         relationships: List[Dict[str, Any]],
         artifacts: List[Dict[str, Any]],
+        locations: List[Dict[str, Any]],
+        routes: List[Dict[str, Any]],
+        template_focus: str,
         legal_draft: Dict[str, Any]
     ) -> str:
         cat_lines = "\n".join([f"- **{k}**: {v} artifacts" for k, v in stats.get("category_breakdown", {}).items()]) or "- None recorded"
-        
+        obs_lines = "\n".join([f"- **{k}**: {v} observations" for k, v in sorted(stats.get("observation_breakdown", {}).items(), key=lambda kv: -kv[1])[:10]]) or "- Pending deep binary parsing"
+
         leads_table = "| Entity ID | Canonical Label / Name | Type | Layer | Status |\n|---|---|---|---|---|\n"
-        for l in leads[:20]:
+        for l in leads[:25]:
             leads_table += f"| `{l['id']}` | {l['name']} | {l['type']} | Layer {l['layer']} | {l['status']} |\n"
         if not leads:
             leads_table = "_No entity leads currently identified for this case._\n"
 
         rel_table = "| Source | Target | Interaction Type | Volume | CCC Score |\n|---|---|---|---|---|\n"
-        for r in relationships[:20]:
+        for r in relationships[:25]:
             rel_table += f"| `{r['source']}` | `{r['target']}` | {r['relationship']} | {r['interaction_count']}x | {r['ccc_score']} |\n"
         if not relationships:
             rel_table = "_No relationship links currently recorded for this case._\n"
 
         art_table = "| Artifact ID | Filename | Category | Size | SHA-256 Digest |\n|---|---|---|---|---|\n"
-        for a in artifacts[:15]:
+        for a in artifacts[:20]:
             art_table += f"| `{a['id']}` | {a['filename']} | {a['category']} | {a['size_bytes'] / 1024:.1f} KB | `{a['sha256'][:16]}...` |\n"
         if not artifacts:
             art_table = "_No artifacts currently registered for this case._\n"
 
+        loc_table = "| Timestamp | Waypoint / City | Coordinates | Source & Device | Artifact |\n|---|---|---|---|---|\n"
+        for loc in locations[:20]:
+            loc_table += (
+                f"| {loc.get('timestamp', '--')} | {loc.get('city', 'Waypoint')} | "
+                f"`{float(loc.get('lat', 0)):.4f}, {float(loc.get('lng', 0)):.4f}` | "
+                f"{loc.get('device', 'Device')} ({loc.get('source_type', 'GPS')}) | `{loc.get('source_artifact', '--')}` |\n"
+            )
+        if not locations:
+            loc_table = "_No GPS, EXIF, or cellular location waypoints extracted for this case._\n"
+
+        route_lines = "\n".join([f"- **{rt.get('label', '')}** ({rt.get('departure', '')} -> {rt.get('arrival', '')})" for rt in routes[:10]]) or "- No sequential multi-stop routes established."
         notes_sec = f"\n### Investigator Review Notes\n{request.notes}\n" if request.notes else ""
 
         return f"""# CRIMENET Forensic Investigation Report
@@ -265,8 +325,11 @@ class ReportGenerator:
 ### Report Metadata
 - **Report Title:** {title}
 - **Report ID:** `{report_id}`
+- **Template Focus:** {request.template_type.value} — {template_focus}
 - **Version:** {version}
 - **Target Case:** {case_name} (`{case_id}`)
+- **Center Victim:** {stats.get('victim_name', '--')}
+- **Case Anchor Subject:** {stats.get('anchor_name', '--')}
 - **Author / Generated By:** {author}
 - **Generated Timestamp:** {timestamp_iso}
 - **Status:** SYSTEM_GENERATED (Human Review Required)
@@ -281,9 +344,13 @@ class ReportGenerator:
 - **Deep Observations Extracted:** {stats.get('parsed_observations_count', 0)}
 - **Resolved Entity Leads:** {stats.get('total_entities', 0)}
 - **Evidence-Backed Relationships:** {stats.get('total_relationships', 0)}
+- **Geolocation Waypoints & Routes:** {stats.get('total_locations', 0)} waypoints, {stats.get('active_routes', 0)} sequential routes
 
 ### Artifact Category Distribution
 {cat_lines}
+
+### Extracted Observation Signals
+{obs_lines}
 
 ---
 
@@ -308,10 +375,20 @@ _Cryptographically verified artifacts associated with this investigation._
 
 ---
 
-## 5. Section 65B Certificate Draft / Examiner Review
+## 5. Victim Travel & Geolocation Intelligence
+_Geographic coordinates, device EXIF tags, and chronological trajectory routes extracted from case evidence._
+
+{loc_table}
+
+### Chronological Movement Routes
+{route_lines}
+
+---
+
+## 6. Section 65B Certificate Draft / Examiner Review
 > [!IMPORTANT]
 > **DRAFT FOR HUMAN EXAMINER REVIEW — NOT AN OFFICIAL COURT CERTIFICATION**
-> In accordance with Section 65B of the Indian Evidence Act / applicable digital evidence rules, this section serves as an analytical draft. It does not constitute legal admissibility, judicial approval, or an examiner oath. An authorized human digital forensics examiner must independently verify, complete, and sign the official certificate prior to court tender.
+> In accordance with Section 63 of the Bharatiya Sakshya Adhiniyam (BSA), 2023 and Section 65B of the Indian Evidence Act, this section serves as an analytical draft. It does not constitute legal admissibility, judicial approval, or an examiner oath. An authorized human digital forensics examiner must independently verify, complete, and sign the official certificate prior to court tender.
 
 - **Target Evidence Reference:** `{case_id}`
 - **Artifacts Included:** {stats.get('total_artifacts', 0)} items
@@ -338,43 +415,66 @@ _Cryptographically verified artifacts associated with this investigation._
         leads: List[Dict[str, Any]],
         relationships: List[Dict[str, Any]],
         artifacts: List[Dict[str, Any]],
+        locations: List[Dict[str, Any]],
+        routes: List[Dict[str, Any]],
+        template_focus: str,
         legal_draft: Dict[str, Any]
     ) -> str:
-        # Build clean HTML tables
+        esc = lambda v: html.escape(str(v or ""))
+        short_id = lambda v, n=18: (str(v)[:n] + "…") if len(str(v or "")) > n else str(v or "")
+
         leads_rows = "".join([
-            f"<tr><td class='mono accent'>{l['id']}</td><td><strong>{l['name']}</strong></td><td><span class='badge-role'>{l['type']}</span></td><td>Layer {l['layer']}</td><td><span class='badge-status'>{l['status']}</span></td></tr>"
+            f"<tr><td class='mono accent' title='{esc(l['id'])}'>{esc(short_id(l['id'], 18))}</td><td><strong>{esc(l['name'])}</strong></td><td><span class='badge-role'>{esc(l['type'])}</span></td><td>L{esc(l['layer'])}</td><td><span class='badge-status'>{esc(l['status'])}</span></td></tr>"
             for l in leads[:25]
-        ]) or "<tr><td colspan='5' style='text-align:center; color:#94a3b8; padding:12px;'>No entity leads identified in case evidence.</td></tr>"
+        ]) or "<tr><td colspan='5' style='text-align:center; color:#64748b; padding:12px;'>No entity leads identified in case evidence.</td></tr>"
 
         rel_rows = "".join([
-            f"<tr><td class='mono'>{r['source']}</td><td class='mono'>{r['target']}</td><td><strong>{r['relationship']}</strong></td><td class='mono'>{r['interaction_count']}x</td><td><span class='badge-ccc'>{r['ccc_score']}</span></td></tr>"
+            f"<tr><td class='mono' title='{esc(r['source'])}'>{esc(short_id(r['source'], 16))}</td><td class='mono' title='{esc(r['target'])}'>{esc(short_id(r['target'], 16))}</td><td><strong>{esc(r['relationship'])}</strong></td><td class='mono'>{r['interaction_count']}x</td><td><span class='badge-ccc'>{r['ccc_score']}</span></td></tr>"
             for r in relationships[:25]
-        ]) or "<tr><td colspan='5' style='text-align:center; color:#94a3b8; padding:12px;'>No relationship links identified in case evidence.</td></tr>"
+        ]) or "<tr><td colspan='5' style='text-align:center; color:#64748b; padding:12px;'>No relationship links identified in case evidence.</td></tr>"
 
         art_rows = "".join([
-            f"<tr><td class='mono accent'>{a['id']}</td><td>{a['filename']}</td><td><span class='badge-cat'>{a['category']}</span></td><td class='mono'>{a['size_bytes'] / 1024:.1f} KB</td><td class='mono hash' title='{a['sha256']}'>{a['sha256'][:20]}...</td></tr>"
+            f"<tr><td class='mono accent' title='{esc(a['id'])}'>{esc(short_id(a['id'], 18))}</td><td title='{esc(a['filename'])}'>{esc(short_id(a['filename'], 28))}</td><td><span class='badge-cat'>{esc(a['category'])}</span></td><td class='mono'>{a['size_bytes'] / 1024:.1f} KB</td><td class='mono hash' title='{esc(a['sha256'])}'>{esc(a['sha256'][:14])}…</td></tr>"
             for a in artifacts[:20]
-        ]) or "<tr><td colspan='5' style='text-align:center; color:#94a3b8; padding:12px;'>No artifacts registered for this case.</td></tr>"
+        ]) or "<tr><td colspan='5' style='text-align:center; color:#64748b; padding:12px;'>No artifacts registered for this case.</td></tr>"
+
+        loc_rows = "".join([
+            f"<tr><td class='mono'>{esc(loc.get('timestamp', '--'))}</td><td><strong>{esc(loc.get('city', 'Waypoint'))}</strong></td><td class='mono'>{float(loc.get('lat', 0)):.4f}, {float(loc.get('lng', 0)):.4f}</td><td>{esc(loc.get('device', 'Camera'))}</td><td class='mono accent' title='{esc(loc.get('source_artifact', ''))}'>{esc(short_id(loc.get('source_artifact', '--'), 16))}</td></tr>"
+            for loc in locations[:20]
+        ]) or "<tr><td colspan='5' style='text-align:center; color:#64748b; padding:12px;'>No geolocation waypoints extracted for this case.</td></tr>"
 
         cat_badges = " ".join([
-            f"<span class='stat-pill'><strong>{k}:</strong> {v}</span>"
+            f"<span class='stat-pill'><strong>{esc(k)}:</strong> {v}</span>"
             for k, v in stats.get("category_breakdown", {}).items()
         ]) or "<span class='stat-pill'>None</span>"
+
+        obs_badges = " ".join([
+            f"<span class='stat-pill'><strong>{esc(k)}:</strong> {v}</span>"
+            for k, v in sorted(stats.get("observation_breakdown", {}).items(), key=lambda kv: -kv[1])[:8]
+        ])
+
+        routes_html = ""
+        if routes:
+            route_items_html = "".join([
+                f"<li style='margin-bottom:4px;'><strong>{esc(rt.get('label', ''))}</strong> <span class='mono' style='font-size:10px; opacity:0.8;'>({esc(rt.get('departure', ''))} &rarr; {esc(rt.get('arrival', ''))})</span></li>"
+                for rt in routes[:8]
+            ])
+            routes_html = f"<div class='summary-card' style='margin-top:10px;'><strong>Chronological Movement Segments ({len(routes)}):</strong><ul style='margin:6px 0 0 18px; padding:0; font-size:11px;'>{route_items_html}</ul></div>"
 
         notes_html = ""
         if request.notes:
             notes_html = f"""
-            <div class="report-box" style="margin-top:14px; border-left:3px solid #00f0ff;">
-                <div style="font-size:10.5px; font-weight:700; color:#00f0ff; text-transform:uppercase; margin-bottom:4px;">Investigator Review Notes</div>
-                <div style="font-size:12px; color:#e2e8f0; line-height:1.5;">{request.notes}</div>
+            <div class="report-box" style="margin-top:14px; border-left:3px solid #0284c7;">
+                <div style="font-size:10.5px; font-weight:700; color:#0284c7; text-transform:uppercase; margin-bottom:4px;">Investigator Review Notes</div>
+                <div style="font-size:12px; line-height:1.5;">{esc(request.notes)}</div>
             </div>
             """
 
         return f"""
         <div class="report-document">
-            <!-- REPORT IDENTITY BANNER (CORRECTION 4) -->
+            <!-- REPORT IDENTITY BANNER -->
             <div class="report-header-banner">
-                <div class="report-header-top">
+                <div class="report-header-top" style="flex-wrap:wrap; gap:10px;">
                     <div class="report-brand">
                         <div class="report-shield">⚖️</div>
                         <div>
@@ -383,7 +483,7 @@ _Cryptographically verified artifacts associated with this investigation._
                         </div>
                     </div>
                     <div class="report-meta-badge">
-                        <span class="report-ver-badge">{version}</span>
+                        <span class="report-ver-badge">{esc(version)}</span>
                         <span class="report-status-badge">SYSTEM_GENERATED</span>
                     </div>
                 </div>
@@ -393,27 +493,27 @@ _Cryptographically verified artifacts associated with this investigation._
             <div class="report-meta-grid">
                 <div class="meta-item">
                     <span class="meta-label">Dossier Title</span>
-                    <span class="meta-value"><strong>{title}</strong></span>
+                    <span class="meta-value"><strong>{esc(title)}</strong></span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Report ID</span>
-                    <span class="meta-value mono accent">{report_id}</span>
+                    <span class="meta-value mono accent" title="{esc(report_id)}">{esc(report_id)}</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Target Case Scope</span>
-                    <span class="meta-value"><strong>{case_name}</strong> <span class="mono" style="color:#94a3b8;">({case_id})</span></span>
+                    <span class="meta-value"><strong>{esc(case_name)}</strong> <span class="mono" style="color:#64748b;">({esc(case_id)})</span></span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Case Victim / Subject</span>
+                    <span class="meta-value">{esc(stats.get('victim_name', '--'))} / <strong>{esc(stats.get('anchor_name', '--'))}</strong></span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Generated By</span>
-                    <span class="meta-value">{author}</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Timestamp</span>
-                    <span class="meta-value mono">{timestamp_iso}</span>
+                    <span class="meta-value">{esc(author)} &bull; <span class="mono">{esc(timestamp_iso)}</span></span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Cryptographic SHA-256</span>
-                    <span class="meta-value mono hash" title="{sha256_digest}">{sha256_digest[:24]}...</span>
+                    <span class="meta-value mono hash" title="{esc(sha256_digest)}">{esc(sha256_digest[:22])}…</span>
                 </div>
             </div>
 
@@ -421,37 +521,40 @@ _Cryptographically verified artifacts associated with this investigation._
 
             <!-- SECTION 1: CASE OVERVIEW -->
             <div class="report-section">
-                <h3 class="section-title">1. Case Overview & Evidence Scope</h3>
+                <h3 class="section-title">1. Case Overview &amp; Evidence Scope</h3>
                 <div class="summary-card">
-                    <p style="margin-bottom:8px; line-height:1.5; color:#cbd5e1;">{case_desc or 'Evidentiary investigation conducted under CRIMENET isolated analytical workspace.'}</p>
-                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-                        <span class="stat-pill"><strong>Total Artifacts:</strong> {stats.get('total_artifacts', 0)}</span>
-                        <span class="stat-pill"><strong>Allocated:</strong> {stats.get('allocated_artifacts', 0)}</span>
-                        <span class="stat-pill"><strong>Recovered / Deleted:</strong> {stats.get('deleted_artifacts', 0)}</span>
+                    <p style="margin-bottom:6px; line-height:1.5;">{esc(case_desc or 'Evidentiary investigation conducted under CRIMENET isolated analytical workspace.')}</p>
+                    <p style="margin-bottom:10px; font-size:11px; color:#64748b;"><strong>Scope ({esc(request.template_type.value)}):</strong> {esc(template_focus)}</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                        <span class="stat-pill"><strong>Artifacts:</strong> {stats.get('total_artifacts', 0)}</span>
+                        <span class="stat-pill"><strong>Observations:</strong> {stats.get('parsed_observations_count', 0)}</span>
                         <span class="stat-pill"><strong>Entity Leads:</strong> {stats.get('total_entities', 0)}</span>
-                        <span class="stat-pill"><strong>Evidence Links:</strong> {stats.get('total_relationships', 0)}</span>
+                        <span class="stat-pill"><strong>Links:</strong> {stats.get('total_relationships', 0)}</span>
+                        <span class="stat-pill"><strong>GPS Waypoints:</strong> {stats.get('total_locations', 0)}</span>
+                        <span class="stat-pill"><strong>Travel Routes:</strong> {stats.get('active_routes', 0)}</span>
                     </div>
-                    <div style="margin-top:10px; font-size:11px; color:#94a3b8;">
+                    <div style="margin-top:10px; font-size:11px;">
                         <strong>Artifact Categories:</strong> {cat_badges}
                     </div>
+                    {f"<div style='margin-top:8px; font-size:11px;'><strong>Parsed Signals:</strong> {obs_badges}</div>" if obs_badges else ""}
                 </div>
             </div>
 
-            <!-- SECTION 2: ENTITY INTELLIGENCE & ANALYTICAL LEADS (CORRECTION 2) -->
+            <!-- SECTION 2: ENTITY INTELLIGENCE & ANALYTICAL LEADS -->
             <div class="report-section">
                 <h3 class="section-title">2. Entity Intelligence &amp; Analytical Leads</h3>
                 <div class="section-note">
-                    Analytical entities identified and resolved across evidence artifacts. These representations reflect automated resolution algorithms and require human investigator verification.
+                    Analytical entities identified and resolved across evidence artifacts. Subject leads require human examiner validation.
                 </div>
                 <div class="table-container">
                     <table class="report-table">
                         <thead>
                             <tr>
                                 <th>Entity ID</th>
-                                <th>Canonical Label / Name</th>
-                                <th>Classification</th>
-                                <th>Network Layer</th>
-                                <th>Verification Status</th>
+                                <th>Canonical Name</th>
+                                <th>Type</th>
+                                <th>Zone</th>
+                                <th>Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -465,17 +568,17 @@ _Cryptographically verified artifacts associated with this investigation._
             <div class="report-section">
                 <h3 class="section-title">3. Contact Network &amp; Analytical Prioritization</h3>
                 <div class="section-note">
-                    Evidence-backed interaction vectors between identified entities, including call counts, financial flows, and Cross-Case Corroboration (CCC) confidence scores.
+                    Evidence-backed interaction vectors between identified entities, including interaction volume and Cross-Case Corroboration (CCC) scores.
                 </div>
                 <div class="table-container">
                     <table class="report-table">
                         <thead>
                             <tr>
-                                <th>Source Node</th>
-                                <th>Target Node</th>
-                                <th>Interaction Vector</th>
-                                <th>Volume</th>
-                                <th>CCC Confidence</th>
+                                <th>Source</th>
+                                <th>Target</th>
+                                <th>Vector</th>
+                                <th>Vol</th>
+                                <th>CCC</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -489,7 +592,7 @@ _Cryptographically verified artifacts associated with this investigation._
             <div class="report-section">
                 <h3 class="section-title">4. Evidence &amp; Artifact Provenance Ledger</h3>
                 <div class="section-note">
-                    Register of evidentiary artifacts ingested from primary forensically preserved sources. Cryptographic integrity is verified via SHA-256 digests.
+                    Register of forensically preserved artifacts with verified SHA-256 cryptographic digests.
                 </div>
                 <div class="table-container">
                     <table class="report-table">
@@ -498,8 +601,8 @@ _Cryptographically verified artifacts associated with this investigation._
                                 <th>Artifact ID</th>
                                 <th>Filename</th>
                                 <th>Category</th>
-                                <th>File Size</th>
-                                <th>SHA-256 Digest</th>
+                                <th>Size</th>
+                                <th>SHA-256</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -509,47 +612,72 @@ _Cryptographically verified artifacts associated with this investigation._
                 </div>
             </div>
 
-            <!-- SECTION 5: SECTION 65B CERTIFICATE DRAFT (CORRECTION 3) -->
+            <!-- SECTION 5: VICTIM TRAVEL & GEOLOCATION INTELLIGENCE -->
             <div class="report-section">
-                <h3 class="section-title">5. Section 65B Certificate Draft / Examiner Review</h3>
+                <h3 class="section-title">5. Victim Travel &amp; Geolocation Intelligence</h3>
+                <div class="section-note">
+                    Chronological GPS coordinates, camera EXIF headers, and tower/binary traces extracted across case artifacts.
+                </div>
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Waypoint</th>
+                                <th>Coordinates</th>
+                                <th>Device</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {loc_rows}
+                        </tbody>
+                    </table>
+                </div>
+                {routes_html}
+            </div>
+
+            <!-- SECTION 6: SECTION 65B / BSA SECTION 63 CERTIFICATE DRAFT -->
+            <div class="report-section">
+                <h3 class="section-title">6. Section 65B Certificate Draft / Examiner Review</h3>
                 <div class="legal-draft-card">
-                    <div class="legal-draft-header">
+                    <div class="legal-draft-header" style="flex-wrap:wrap; gap:6px;">
                         <span class="badge-draft">DRAFT FOR HUMAN EXAMINER REVIEW</span>
-                        <span class="mono" style="font-size:10px; color:#94a3b8;">Ref: Sec 65B Indian Evidence Act / Electronic Record Rules</span>
+                        <span class="mono" style="font-size:10px; color:#64748b;">Ref: Sec 63 BSA, 2023 / Sec 65B Indian Evidence Act</span>
                     </div>
                     <div class="legal-disclaimer">
-                        <strong>NOTICE:</strong> This section is a system-generated analytical draft. It does not claim legal admissibility, official certification, examiner oath, judicial approval, or completed certification. An authorized human forensic examiner must independently review, verify, and complete this certificate prior to court submission.
+                        <strong>NOTICE:</strong> This section is a system-generated analytical draft. It does not claim legal admissibility, official certification, examiner oath, judicial approval, or completed certification. An authorized human forensic examiner must independently verify, verify hashes, and sign prior to court submission.
                     </div>
                     <div class="legal-draft-body">
                         <div class="draft-row">
                             <span class="draft-lbl">Target Case ID:</span>
-                            <span class="draft-val mono">{case_id}</span>
+                            <span class="draft-val mono">{esc(case_id)}</span>
                         </div>
                         <div class="draft-row">
                             <span class="draft-lbl">Artifacts Analyzed:</span>
-                            <span class="draft-val">{stats.get('total_artifacts', 0)} digital items</span>
+                            <span class="draft-val">{stats.get('total_artifacts', 0)} digital items ({stats.get('total_locations', 0)} geo traces)</span>
                         </div>
                         <div class="draft-row">
                             <span class="draft-lbl">Primary Hash Reference:</span>
-                            <span class="draft-val mono hash">{legal_draft.get('evidence_image_hash', '--')}</span>
+                            <span class="draft-val mono hash" style="word-break:break-all;">{esc(legal_draft.get('evidence_image_hash', '--'))}</span>
                         </div>
                         <div class="draft-row">
                             <span class="draft-lbl">Draft Generated:</span>
-                            <span class="draft-val mono">{timestamp_iso}</span>
+                            <span class="draft-val mono">{esc(timestamp_iso)}</span>
                         </div>
-                        
+
                         <div class="signature-block">
                             <div class="sig-line">
-                                <div class="sig-field">________________________________________________</div>
-                                <div class="sig-desc">Authorized Digital Evidence Examiner Signature</div>
+                                <div class="sig-field">________________________</div>
+                                <div class="sig-desc">Digital Evidence Examiner</div>
                             </div>
                             <div class="sig-line">
-                                <div class="sig-field">________________________________________________</div>
-                                <div class="sig-desc">Official Designation / Government Examiner Seal</div>
+                                <div class="sig-field">________________________</div>
+                                <div class="sig-desc">Designation / Seal</div>
                             </div>
                             <div class="sig-line">
-                                <div class="sig-field">________________________________________________</div>
-                                <div class="sig-desc">Date of Physical Execution</div>
+                                <div class="sig-field">________________________</div>
+                                <div class="sig-desc">Date of Execution</div>
                             </div>
                         </div>
                     </div>
@@ -558,13 +686,13 @@ _Cryptographically verified artifacts associated with this investigation._
 
             <!-- CRYPTOGRAPHIC INTEGRITY BLOCK -->
             <div class="report-crypto-seal">
-                <div style="font-size:11px; font-weight:700; color:#38bdf8; text-transform:uppercase; letter-spacing:0.5px;">
+                <div style="font-size:11px; font-weight:700; color:#0284c7; text-transform:uppercase; letter-spacing:0.5px;">
                     Report Cryptographic Integrity Digest
                 </div>
-                <div class="mono" style="font-size:10px; color:#e2e8f0; margin-top:4px; word-break:break-all;">
-                    SHA-256: <strong>{sha256_digest}</strong>
+                <div class="mono" style="font-size:10px; margin-top:4px; word-break:break-all;">
+                    SHA-256: <strong>{esc(sha256_digest)}</strong>
                 </div>
-                <div style="font-size:9.5px; color:#94a3b8; margin-top:4px;">
+                <div style="font-size:9.5px; color:#64748b; margin-top:4px;">
                     Calculated across compiled markdown analytical structure. Immutable audit trail maintained in SQLite ledger.
                 </div>
             </div>

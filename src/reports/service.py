@@ -126,29 +126,71 @@ class ReportService:
         if not case:
             raise ValueError(f"Case {case_id} not found or access denied.")
 
-        # 2. Fetch live artifacts
+        # 2. Fetch live artifacts (and honor include_deleted flag)
         try:
             artifacts = self.artifact_repo.list_by_case(case_id)
+            if not request.include_deleted:
+                artifacts = [
+                    a for a in artifacts
+                    if str(getattr(getattr(a, "allocation_status", ""), "value", getattr(a, "allocation_status", ""))).upper() != "DELETED"
+                    and str(getattr(getattr(a, "category", ""), "value", getattr(a, "category", ""))).upper() not in ("DELETED", "DELETED_FILE")
+                ]
         except Exception:
             artifacts = []
 
-        # 3. Fetch live graph data
-        graph_data = {"nodes": [], "edges": [], "anchor": None}
+        # 3. Fetch live graph data (and honor include_unverified flag)
+        graph_data = {"nodes": [], "edges": [], "anchor": None, "victim": None}
         if self.entity_graph_service and hasattr(self.entity_graph_service, "get_case_graph"):
             try:
-                graph_data = self.entity_graph_service.get_case_graph(actor, case_id)
+                raw_graph = self.entity_graph_service.get_case_graph(actor, case_id)
+                if isinstance(raw_graph, dict):
+                    graph_data = raw_graph
             except Exception:
                 pass
+        if not request.include_unverified and isinstance(graph_data.get("nodes"), list):
+            kept_nodes = [
+                n for n in graph_data["nodes"]
+                if n.get("is_anchor") or n.get("is_victim") or n.get("human_verification_status") == "HUMAN_VERIFIED_LEAD"
+            ]
+            kept_ids = {n.get("id") for n in kept_nodes}
+            graph_data = {
+                **graph_data,
+                "nodes": kept_nodes,
+                "edges": [
+                    e for e in graph_data.get("edges", [])
+                    if e.get("source") in kept_ids and e.get("target") in kept_ids
+                ],
+            }
 
-        # 4. Fetch parsed observations count
+        # 4. Fetch live parsed observations count & type breakdown
         obs_count = 0
+        obs_breakdown: Dict[str, int] = {}
         try:
-            if hasattr(self.parsed_repo, "count_by_case"):
+            if hasattr(self.parsed_repo, "list_by_case"):
+                parsed_items = self.parsed_repo.list_by_case(case_id) or []
+                for pa in parsed_items:
+                    obs_list = getattr(pa, "observations", None) or []
+                    obs_count += len(obs_list)
+                    for obs in obs_list:
+                        otype = getattr(getattr(obs, "observation_type", None), "value", None) or str(getattr(obs, "observation_type", "OTHER"))
+                        obs_breakdown[otype] = obs_breakdown.get(otype, 0) + 1
+            elif hasattr(self.parsed_repo, "count_by_case"):
                 obs_count = self.parsed_repo.count_by_case(case_id)
         except Exception:
             pass
+        observations_summary = {"total": obs_count, "breakdown": obs_breakdown}
 
-        # 5. Determine version lineage
+        # 5. Fetch live location & travel intelligence
+        locations_data: Dict[str, Any] = {"total_locations": 0, "active_routes": 0, "locations": [], "routes": []}
+        try:
+            from src.location.service import location_service
+            loc_res = location_service.extract_case_locations(case_id)
+            if isinstance(loc_res, dict):
+                locations_data = loc_res
+        except Exception:
+            pass
+
+        # 6. Determine version lineage
         existing_reports = self.repository.list_by_case(case_id)
         version_count = len(existing_reports)
         previous_version_id = None
@@ -165,7 +207,7 @@ class ReportService:
                 version_number = version_count + 1
             version_str = f"v{version_number}.0"
 
-        # 6. Generate report using live data
+        # 7. Generate report using live data
         author_name = actor.username if hasattr(actor, "username") else actor.sub
         report = ReportGenerator.generate(
             case=case,
@@ -176,7 +218,9 @@ class ReportService:
             version_str=version_str,
             version_number=version_number,
             previous_version_id=previous_version_id,
-            author=author_name
+            author=author_name,
+            locations_data=locations_data,
+            observations_summary=observations_summary,
         )
 
         # 7. Persist to repository
